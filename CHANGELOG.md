@@ -1,5 +1,17 @@
 # Changelog
 
+### Unreleased
+
+#### Barrierefreiheit
+- Panels ohne Link, aber mit Titel oder Text, sind jetzt per Tastatur
+  erreichbar (`tabindex="0"` am Panel, schwarz-weiß-schwarzer Fokusring, der auf
+  hellen und dunklen Bildern sichtbar bleibt)
+- Im Tap-Modus (unter 768 px, `hover: none`, hoher Zoom) folgt Enter auf dem
+  Link sofort; das Zwei-Tap-Muster gilt nur noch für echte Berührungen.
+  Tastaturfokus öffnet das Panel auch dort
+- Escape wirft den Fokus nicht mehr auf `<body>`, sondern setzt ihn auf den
+  Wrapper (`tabindex="-1"`)
+
 ### v1.0.3 (17.09.2026)
 
 #### Sonstiges

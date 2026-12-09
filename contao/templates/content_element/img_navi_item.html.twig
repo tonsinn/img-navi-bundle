@@ -20,11 +20,16 @@
 {% set is_first = in_wrapper and imgnav.index == 0 %}
 {% set is_initial = in_wrapper and imgnav.initial > 0 and imgnav.index + 1 == imgnav.initial %}
 
+{# Ohne Link gäbe es im Panel nichts Fokussierbares – der Inhalt bliebe für
+   Tastaturnutzer verborgen. Das Panel selbst wird dann zum Tab-Stopp. #}
+{% set focusable = in_wrapper and not href and (headline.text or text) %}
+
 {% set attributes = attrs(attributes|default)
     .addClass('imgnav__panel')
     .addClass('is-active', is_initial)
     .set('data-imgnav-panel', true)
     .set('role', 'listitem', in_wrapper)
+    .set('tabindex', '0', focusable)
 %}
 
 {# "inner" wird überschrieben, damit _base die Überschrift nicht über dem Panel ausgibt –

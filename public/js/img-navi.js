@@ -18,7 +18,10 @@
  *    Klick auf den Button wird dabei unterdrückt), der zweite Tap auf den
  *    Button folgt dem Link. Tap daneben schließt bzw. kehrt zum Startpanel
  *    zurück.
- *  - Tastatur: Fokus auf den Button öffnet das Panel, Escape schließt es.
+ *  - Tastatur: Fokus auf den Button (bzw. auf ein Panel ohne Link, das das
+ *    Template fokussierbar macht) öffnet das Panel, Escape schließt es und
+ *    setzt den Fokus auf den Wrapper statt ihn zu verlieren. Auch im Tap-Modus
+ *    folgt Enter auf dem Link sofort, nur echte Berührungen brauchen zwei Taps.
  *
  * Nach dynamischem Nachladen von Inhalten: window.ImgNavi.init(container)
  */
@@ -58,11 +61,52 @@
         setActive(root, root.initialPanel);
     }
 
-    function blurInside(root) {
+    function focusInside(root) {
         var active = document.activeElement;
 
-        if (active && active !== document.body && root.el.contains(active)) {
-            active.blur();
+        return Boolean(active && active !== document.body && root.el.contains(active));
+    }
+
+    function blurInside(root) {
+        if (focusInside(root)) {
+            document.activeElement.blur();
+        }
+    }
+
+    /**
+     * Escape: Der Fokus darf nicht auf <body> fallen, sonst beginnt die
+     * Tastaturnavigation wieder am Seitenanfang. Er wandert deshalb auf den
+     * Wrapper (tabindex=-1) – der liegt ausserhalb von .imgnav__panels, hält
+     * also kein Panel per :focus-within offen, und Tab führt von dort zurück
+     * in die Panels.
+     */
+    function moveFocusToRoot(root) {
+        if (!focusInside(root)) {
+            return;
+        }
+
+        if (!root.el.hasAttribute('tabindex')) {
+            root.el.setAttribute('tabindex', '-1');
+        }
+
+        root.el.focus({ preventScroll: true });
+    }
+
+    /**
+     * Tastatur bzw. Hilfstechnik: Ein Klick mit detail === 0 stammt nicht von
+     * einem Zeiger (Enter auf dem Link, Aktivierung durch einen Screenreader)
+     * und soll dem Link sofort folgen – das Zwei-Tap-Muster gilt nur für
+     * echte Berührungen.
+     */
+    function isSyntheticActivation(event) {
+        return event.detail === 0;
+    }
+
+    function isKeyboardFocus(target) {
+        try {
+            return target.matches(':focus-visible');
+        } catch (e) {
+            return false;
         }
     }
 
@@ -106,7 +150,7 @@
 
                 var link = event.target.closest ? event.target.closest('a') : null;
 
-                if (link && panel.contains(link)) {
+                if (link && panel.contains(link) && !isSyntheticActivation(event)) {
                     // erster Tap öffnet nur
                     event.preventDefault();
                 }
@@ -114,9 +158,12 @@
                 setActive(root, panel);
             });
 
-            panel.addEventListener('focusin', function () {
-                if (isTapMode()) {
-                    // Touch: das Öffnen übernimmt der Click-Handler
+            panel.addEventListener('focusin', function (event) {
+                // Touch: das Öffnen übernimmt der Click-Handler. Tastaturfokus
+                // dagegen öffnet immer, auch im Tap-Modus (schmales Fenster,
+                // starker Zoom) – sonst bliebe ein anderes Panel offen und der
+                // erste Enter würde nur öffnen statt dem Link zu folgen.
+                if (isTapMode() && !isKeyboardFocus(event.target)) {
                     return;
                 }
 
@@ -168,7 +215,7 @@
         // Escape ist eine bewusste Geste: schließt auch bei "geöffnet lassen"
         roots.forEach(function (root) {
             setActive(root, root.initialPanel);
-            blurInside(root);
+            moveFocusToRoot(root);
         });
     });
 

@@ -76,6 +76,9 @@
        box-sizing haelt den Rahmen innerhalb der Panelbreite. */
     border: var(--imgnav-border-width) solid var(--imgnav-border-color);
     transition: flex-grow var(--imgnav-duration) var(--imgnav-easing);
+    /* eigener Stacking-Context: der Fokusring (outline) wird damit über den
+       Overlays ::before/::after gezeichnet statt von ihnen abgedunkelt */
+    isolation: isolate;
 }
 
 /* ---------------------------------------------------------------------------
@@ -302,6 +305,32 @@
     transform: none;
     pointer-events: auto;
     transition-delay: var(--imgnav-content-delay);
+}
+
+/* Panel ohne Link ist selbst fokussierbar (tabindex=0). Der Ring liegt innen,
+   weil das Panel overflow:hidden hat, und besteht aus schwarz-weiß-schwarz,
+   damit er auf hellen wie dunklen Bildern erkennbar bleibt. Gezeichnet wird er
+   auf ::before (die sonst ausgeblendete Abdunklung), weil Chrome den outline
+   des Panels unter den Overlays ::before/::after zeichnet. Die Regel muss nach
+   den :focus-within-Regeln stehen, die ::before auf opacity 0 setzen.
+   Der transparente outline ist nur für den Modus "Erzwungene Farben" da, der
+   box-shadow entfernt. */
+.imgnav__panel:focus-visible {
+    outline: 3px solid transparent;
+    outline-offset: -8px;
+}
+
+.imgnav__panel:focus-visible::before {
+    opacity: 1;
+    /* über den Verlauf (::after, z-index 1), sonst wird der Ring unten
+       abgedunkelt; pointer-events, weil ::before das ganze Panel deckt */
+    z-index: 2;
+    pointer-events: none;
+    background: transparent;
+    box-shadow:
+        inset 0 0 0 3px #000,
+        inset 0 0 0 6px var(--imgnav-color),
+        inset 0 0 0 9px #000;
 }
 
 /* ---------------------------------------------------------------------------
