@@ -74,7 +74,7 @@ preview shows a notice if the number is outside 2 to 6.
 | Mouse / trackpad | Hover expands the panel, the others shrink |
 | Mouse leaves | All close — or return to the start panel, or stay open (depending on setting) |
 | Touch device | First tap expands, second tap on the button follows the link; tapping elsewhere closes |
-| Keyboard | Tab to the button expands the panel, Escape closes it (or returns to the start panel) |
+| Keyboard | Tab to the button expands the panel (panels without a link are a tab stop themselves), Enter follows the link immediately, Escape closes it (or returns to the start panel) and moves focus to the element |
 | Narrower than 768px | Panels always stacked, tap expands |
 | `prefers-reduced-motion` | Transitions are disabled |
 

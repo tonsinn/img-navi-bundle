@@ -1,6 +1,6 @@
 # Changelog
 
-### Unreleased
+### v1.0.4 (09.12.2026)
 
 #### Barrierefreiheit
 - Panels ohne Link, aber mit Titel oder Text, sind jetzt per Tastatur

@@ -73,7 +73,7 @@ in der Vorschau ein Hinweis, wenn die Anzahl außerhalb von 2 bis 6 liegt.
 | Maus / Trackpad | Hover klappt das Panel auf, die übrigen schrumpfen |
 | Maus verlässt | Alle schließen — oder zurück zum Startpanel, bzw. offen bleiben (je nach Einstellung) |
 | Touch-Gerät | Erster Tap klappt auf, zweiter Tap auf den Button folgt dem Link; Tap daneben schließt |
-| Tastatur | Tab auf den Button klappt das Panel auf, Escape schließt (bzw. kehrt zum Startpanel zurück) |
+| Tastatur | Tab auf den Button klappt das Panel auf (Panels ohne Link sind selbst ein Tab-Stopp), Enter folgt dem Link sofort, Escape schließt (bzw. kehrt zum Startpanel zurück) und setzt den Fokus auf das Element |
 | Schmaler als 768px | Panels immer untereinander, Tap klappt auf |
 | `prefers-reduced-motion` | Übergänge werden abgeschaltet |
 
