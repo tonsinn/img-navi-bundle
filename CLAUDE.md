@@ -86,16 +86,23 @@ Die drei häufigsten Stolpersteine:
 
 ## Letzter Stand
 
-**v1.0.2 ist veröffentlicht**, auf GitHub und Packagist; die Testinstallation
-läuft auf v1.0.1 (Update optional, nur das Logo unterscheidet sich). README und
-Doku enthalten keine Verweise mehr auf die Vorlage-Website.
+**v1.0.4 ist veröffentlicht**, auf GitHub und Packagist (Tag gepusht am
+09.12.2026). Inhalt: Barrierefreiheit der Tastaturbedienung — Panels ohne Link
+sind per Tab erreichbar (`tabindex="0"`, schwarz-weiß-schwarzer Fokusring auf
+`::before`), im Tap-Modus folgt Enter dem Link sofort (`event.detail === 0`),
+Escape setzt den Fokus auf den Wrapper statt auf `<body>`. In DDEV mit
+Playwright/Chromium geprüft (Desktop, 600px, Touch); nicht getestet sind
+Screenreader auf Touch-Geräten sowie Firefox/Safari.
 
-Metadaten-PR contao/package-metadata#788 enthält das neue Logo, Linter grün,
-wartet auf die Maintainer. Nächster Schritt: Merge abwarten und dann im Contao
-Manager Logo, Titel und Beschreibung prüfen (TODO 9). Übrige TODO-Punkte ohne
-Termindruck.
+Die Testinstallation auf dem Remote-Server läuft noch auf v1.0.1 (Update
+optional). In `~/contao57` ist das Bundle jetzt als Path-Repo installiert
+(`composer.json`, Migration gelaufen); die Testdaten sind entfernt.
 
-Details: siehe CHANGELOG.md, Teil 5. Offene Punkte: siehe TODO.md.
+Offen aus dem A11y-Audit: abgeschnittener Text bei Zoom/Textabstand und der
+Kontrast auf hellen Motiven — siehe TODO.md (Punkte 5 und 9). Übrige
+TODO-Punkte ohne Termindruck.
+
+Details: siehe CHANGELOG.md, Abschnitt v1.0.4. Offene Punkte: siehe TODO.md.
 
 ---
 

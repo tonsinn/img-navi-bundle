@@ -22,3 +22,9 @@ Erledigte Punkte stehen im Archiv am Ende von CHANGELOG.md.
    wählt und der weiße Text unlesbar wird.
 8. **GitHub-Repo abrunden:** Description und Topics im *About*-Kasten setzen,
    Website auf die Packagist-URL. Vorschläge stehen in CHANGELOG.md, Teil 2.
+9. **Text bei Zoom und Textabstand (WCAG 1.4.4/1.4.10/1.4.12):** `.imgnav__text`
+   hat `max-height` auf 4 Zeilen mit `overflow: hidden`, das Panel schneidet
+   ebenfalls ab und der Inhalt ist absolut positioniert. Lange Texte oder
+   größerer Zeilenabstand werden abgeschnitten bzw. laufen oben aus dem Panel.
+   Mit 200–400 % Zoom und erhöhtem Textabstand prüfen. Außerdem
+   Screenreader auf Touch-Geräten (VoiceOver, TalkBack) testen.
