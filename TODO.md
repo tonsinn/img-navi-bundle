@@ -21,7 +21,8 @@ Erledigte Punkte stehen im Archiv am Ende von CHANGELOG.md.
    helle oder dunkle Hintergründe).
 7. **GitHub-Repo abrunden:** Description und Topics im *About*-Kasten setzen,
    Website auf die Packagist-URL. Vorschläge stehen in CHANGELOG.md, Teil 2.
-8. **Screenreader auf Touch-Geräten testen** (VoiceOver, TalkBack): ob die
-   Aktivierung eines Links `event.detail === 0` liefert und damit dem Link sofort
-   folgt, und ob der scrollbare Kurztext (Tab-Stopp ohne Rolle/Namen) sinnvoll
-   vorgelesen wird. Außerdem Firefox und Safari prüfen.
+8. **Screenreader und Safari testen.** Screenreader auf Touch-Geräten
+   (VoiceOver, TalkBack): ob die Aktivierung eines Links `event.detail === 0`
+   liefert und damit dem Link sofort folgt, und ob der scrollbare Kurztext
+   (Tab-Stopp ohne Rolle/Namen) sinnvoll vorgelesen wird. In Safari außerdem, ob
+   der überlaufende Kurztext per Tastatur erreichbar ist und scrollt.

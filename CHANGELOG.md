@@ -504,3 +504,5 @@ v1.0.6.
   bleibt: hält die Panel-Ebenen unter Seitenelementen)~~ erledigt (Teil 7, v1.0.7)
 - ~~Textschatten-Fix ansehen, ausrollen und veröffentlichen~~ erledigt
   (Teil 7, v1.0.7)
+- ~~A11y-Stand in Firefox prüfen~~ erledigt (Teil 7; vom Nutzer geprüft, in
+  Ordnung)

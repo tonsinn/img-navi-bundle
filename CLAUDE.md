@@ -91,8 +91,8 @@ Die drei häufigsten Stolpersteine:
 Tastatur, scrollbarer Kurztext, Kontrast; v1.0.7 ist eine Kleinigkeit dazu
 (Textschatten, CSS-Kommentar).
 
-Nächster Schritt: Screenreader-, Firefox- und Safari-Test an echten Geräten
-(TODO 8). Übrige TODO-Punkte ohne Termindruck.
+Firefox ist geprüft (in Ordnung). Offen: Screenreader- und Safari-Test an echten
+Geräten (TODO 8). Übrige TODO-Punkte ohne Termindruck.
 
 Details: siehe CHANGELOG.md, Teil 7. Offene Punkte: siehe TODO.md.
 
