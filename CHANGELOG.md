@@ -425,6 +425,55 @@ gegenseitig über einen Sprachumschalter direkt unter der Überschrift.
   README profitiert; die Redaktionsoberfläche (DCA-Labels, XLIFF) bleibt davon
   unberührt und weiterhin deutsch.
 
+## Aktueller Stand (10.12.2026, Teil 7)
+
+Barrierefreiheits-Audit und -Korrekturen über den 09./10.12.2026, veröffentlicht
+als v1.0.4 bis v1.0.6. Ausgangsfrage war „ist img-navi accessible?“; die Antwort
+war „teilweise“.
+
+- **v1.0.4 (Tastatur):** Panels ohne Link sind ein Tab-Stopp mit eigenem
+  Fokusring, im Tap-Modus folgt Enter dem Link sofort, Escape setzt den Fokus
+  auf den Wrapper statt auf `<body>`.
+- **v1.0.5 (Zoom/Textabstand):** Der Kurztext scrollt statt abgeschnitten zu
+  werden. Unterwegs gefunden und vor dem Release behoben: Chromes fokussierbare
+  Scroller ließen den Fokus auf `<body>` fallen.
+- **v1.0.6 (Kontrast):** Box hinter der Beschriftung (Variante B, vom Nutzer
+  gewählt), mitlaufende Abdunklung hinter dem Inhalt, helle Hintergründe bei
+  dunkler Überschriftfarbe. v1.0.5 hatte den mobilen Kontrast bei langen Texten
+  verschlechtert (Titel 2,0:1 → 1,2:1); v1.0.6 behebt das (5,3:1).
+- **Nach v1.0.6 (`e1588b0`, ohne Tag):** kein Textschatten auf der hellen
+  Label-Box. Weder im Browser angesehen noch auf dem Testserver ausgerollt.
+
+Verifiziert mit Playwright (Python) in headless Chromium, in DDEV mit
+Wegwerf-Testdaten und auf `img-navi.tonsinn.de`; Kontraste per Pixelmessung auf
+weißem und schwarzem Untergrund. Nicht geprüft: Screenreader, Firefox, Safari,
+der Modus „Erzwungene Farben“ und ein Panel ohne Link auf dem Testserver (alle
+Demo-Panels haben einen Link; Testpanel dort bewusst nicht angelegt).
+
+In `~/contao57` war das Bundle nicht installiert; es ist jetzt als Path-Repo
+eingebunden (`composer.json`, Migration gelaufen). Der Testserver läuft auf
+v1.0.6.
+
+### Geänderte/erstellte Dateien — Session 09./10.12.2026 (Teil 7)
+- `public/js/img-navi.js` — Escape-Fokus, Enter im Tap-Modus, `updateScroller()`
+- `public/css/img-navi.css` — Fokusring, scrollbarer Kurztext, höhenbegrenzter
+  Inhalt, Label-Box, Abdunklung, `imgnav--title-dark`
+- `contao/templates/content_element/img_navi_item.html.twig` — `tabindex` an
+  Panel (ohne Link) und Kurztext
+- `contao/templates/content_element/img_navi.html.twig` — Klasse
+  `imgnav--title-dark`
+- `src/Controller/ContentElement/ImgNaviController.php` — `isDark()`
+- `README.md`, `README.en.md` — Tastaturverhalten, neue Custom Properties
+- `CHANGELOG.md`, `CLAUDE.md`, `HINWEISE.md`, `TODO.md` — Doku
+
+### Entscheidung — Teil 7
+- **Beschriftung bekommt eine Box statt stärkerer Abdunklung:** 8,1:1 statt
+  4,7:1, und die Fotos bleiben so hell wie zuvor.
+- **Kurztext behält die Zeilenobergrenze und scrollt** (unter 768 px entfällt
+  sie): das Aussehen bleibt gleich, nichts geht mehr verloren.
+- **Erst auf den Testserver, dann taggen:** ein Packagist-Release lässt sich
+  nicht sauber zurückholen (so ab v1.0.5).
+
 ## Abgeschlossene Punkte (Archiv)
 
 - ~~Bundle-Konzept definieren~~ erledigt (Teil 1, siehe `docs/vorbild.md`)
@@ -442,3 +491,9 @@ gegenseitig über einen Sprachumschalter direkt unter der Überschrift.
   bestätigt~~ erledigt (Teil 6)
 - ~~Homepage-Link (`composer.json`, v1.0.3) im Contao Manager als
   „Projektwebsite" unter „Mehr" bestätigt~~ erledigt (Teil 6)
+- ~~A11y: Tastaturbedienung (Panels ohne Link, Enter im Tap-Modus,
+  Escape-Fokus)~~ erledigt (Teil 7, v1.0.4)
+- ~~Abgeschnittener Kurztext bei Zoom und Textabstand~~ erledigt (Teil 7, v1.0.5)
+- ~~Kontrast der eingeklappten Labels und des Panelinhalts auf hellen Motiven~~
+  erledigt (Teil 7, v1.0.6)
+- ~~Testinstallation auf den aktuellen Stand bringen~~ erledigt (Teil 7)

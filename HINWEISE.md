@@ -146,6 +146,13 @@ in CHANGELOG.md, offene Aufgaben in TODO.md.
   bis oben ins Panel. Deshalb `.imgnav__content::before` (`--imgnav-scrim`) und
   die Box am Label (`--imgnav-label-bg`). Beides nicht unter 0,55 Deckkraft
   senken, sonst fällt weiße Schrift auf weißem Motiv unter 4,5:1.
+- **Der Fokusring des Panels wird auf `::before` gezeichnet, nicht als
+  `outline`.** Chrome zeichnet den `outline` des Panels unter den Overlays
+  `::before`/`::after`. Der transparente `outline` bleibt nur für „Erzwungene
+  Farben“; die Regel muss nach den `:focus-within`-Regeln stehen.
+- **Tastatur darf den Fokus nie verlieren und braucht kein Zwei-Tap-Muster.**
+  Escape setzt den Fokus auf den Wrapper (nie `blur()` auf `<body>`); ein Klick
+  mit `event.detail === 0` folgt dem Link sofort, nur Berührungen öffnen zuerst.
 - **CSS/JS werden über `{% add … to stylesheets|body %}` eingebunden.** Im
   Backend gibt Contao diese Blöcke nicht aus — die Editor-Vorschau ist deshalb
   bewusst ohne Styles. Das ist Core-Verhalten, kein Fehler.

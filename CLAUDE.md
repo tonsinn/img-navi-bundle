@@ -86,20 +86,15 @@ Die drei häufigsten Stolpersteine:
 
 ## Letzter Stand
 
-**v1.0.6 ist veröffentlicht** (10.12.2026), auf GitHub und Packagist. Inhalt:
-Kontrast auf hellen Motiven — Box hinter der Beschriftung, mitlaufende
-Abdunklung hinter dem Panelinhalt, helle Variante bei dunkler Überschriftfarbe.
-v1.0.4/v1.0.5 brachten zuvor Tastaturbedienung und scrollbaren Kurztext.
+**v1.0.6 ist veröffentlicht** (GitHub, Packagist) und läuft auf dem Testserver
+(als Path-Repo). v1.0.4–v1.0.6 haben die Punkte aus dem A11y-Audit behoben:
+Tastatur, scrollbarer Kurztext, Kontrast. Auf `main` liegt zusätzlich ein
+unveröffentlichter Textschatten-Fix (TODO 10).
 
-Die Testinstallation auf dem Remote-Server läuft auf dem Stand von v1.0.6
-(über `bin/remote-install.sh` als Path-Repo, nicht als Packagist-Release). In
-`~/contao57` ist das Bundle als Path-Repo installiert; Testdaten dort werden
-nach jedem Test wieder gelöscht.
+Nächster Schritt: Screenreader-, Firefox- und Safari-Test an echten Geräten
+(TODO 8). Übrige TODO-Punkte ohne Termindruck.
 
-Offen aus dem A11y-Audit: Screenreader-, Firefox- und Safari-Test (TODO 8).
-Übrige TODO-Punkte ohne Termindruck.
-
-Details: siehe CHANGELOG.md. Offene Punkte: siehe TODO.md.
+Details: siehe CHANGELOG.md, Teil 7. Offene Punkte: siehe TODO.md.
 
 ---
 
