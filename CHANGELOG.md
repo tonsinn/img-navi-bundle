@@ -1,10 +1,13 @@
 # Changelog
 
-### Unreleased
+### v1.0.7 (10.12.2026)
 
 #### Behoben
 - Bei dunkler Überschriftfarbe hat die Beschriftung auf der hellen Box keinen
   dunklen Textschatten mehr
+
+#### Sonstiges
+- CSS-Kommentar zu `isolation: isolate` richtiggestellt (kein Verhaltensunterschied)
 
 ### v1.0.6 (10.12.2026)
 
@@ -497,3 +500,7 @@ v1.0.6.
 - ~~Kontrast der eingeklappten Labels und des Panelinhalts auf hellen Motiven~~
   erledigt (Teil 7, v1.0.6)
 - ~~Testinstallation auf den aktuellen Stand bringen~~ erledigt (Teil 7)
+- ~~Falschen CSS-Kommentar bei `isolation: isolate` korrigieren (`isolation`
+  bleibt: hält die Panel-Ebenen unter Seitenelementen)~~ erledigt (Teil 7, v1.0.7)
+- ~~Textschatten-Fix ansehen, ausrollen und veröffentlichen~~ erledigt
+  (Teil 7, v1.0.7)

@@ -86,10 +86,10 @@ Die drei häufigsten Stolpersteine:
 
 ## Letzter Stand
 
-**v1.0.6 ist veröffentlicht** (GitHub, Packagist) und läuft auf dem Testserver
+**v1.0.7 ist veröffentlicht** (GitHub, Packagist) und läuft auf dem Testserver
 (als Path-Repo). v1.0.4–v1.0.6 haben die Punkte aus dem A11y-Audit behoben:
-Tastatur, scrollbarer Kurztext, Kontrast. Auf `main` liegt zusätzlich ein
-unveröffentlichter Textschatten-Fix (TODO 10).
+Tastatur, scrollbarer Kurztext, Kontrast; v1.0.7 ist eine Kleinigkeit dazu
+(Textschatten, CSS-Kommentar).
 
 Nächster Schritt: Screenreader-, Firefox- und Safari-Test an echten Geräten
 (TODO 8). Übrige TODO-Punkte ohne Termindruck.

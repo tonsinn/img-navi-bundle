@@ -80,8 +80,10 @@
        box-sizing haelt den Rahmen innerhalb der Panelbreite. */
     border: var(--imgnav-border-width) solid var(--imgnav-border-color);
     transition: flex-grow var(--imgnav-duration) var(--imgnav-easing);
-    /* eigener Stacking-Context: der Fokusring (outline) wird damit über den
-       Overlays ::before/::after gezeichnet statt von ihnen abgedunkelt */
+    /* eigener Stacking-Context: die z-index-Ebenen im Panel (Overlays,
+       Beschriftung, Inhalt, Fokusring) bleiben darin. Ohne ihn lägen sie über
+       Seitenelementen mit niedrigem z-index, z. B. Menüs oder fixierten
+       Leisten. */
     isolation: isolate;
 }
 

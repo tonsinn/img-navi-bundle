@@ -25,10 +25,3 @@ Erledigte Punkte stehen im Archiv am Ende von CHANGELOG.md.
    Aktivierung eines Links `event.detail === 0` liefert und damit dem Link sofort
    folgt, und ob der scrollbare Kurztext (Tab-Stopp ohne Rolle/Namen) sinnvoll
    vorgelesen wird. Außerdem Firefox und Safari prüfen.
-9. **Falschen CSS-Kommentar korrigieren:** bei `isolation: isolate` am
-   `.imgnav__panel` steht, der `outline` werde dadurch über den Overlays
-   gezeichnet. Das stimmt nicht (deshalb liegt der Ring auf `::before`). Dabei
-   prüfen, ob `isolation` noch gebraucht wird.
-10. **Nächstes Release:** der Textschatten-Fix (`e1588b0`) steht unter
-    „Unreleased“; im Browser ansehen, ausrollen, mit dem nächsten Tag
-    veröffentlichen.
