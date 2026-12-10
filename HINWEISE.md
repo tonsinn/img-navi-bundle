@@ -23,6 +23,13 @@ in CHANGELOG.md, offene Aufgaben in TODO.md.
 - **Tests müssen auch mit Contao 5.3 laufen.** Dessen `core-bundle` verlangt
   `nikic/php-parser` 4, deshalb `phpunit ^10.5 || ^11.5` (11.5 allein ist dort
   nicht installierbar).
+- **`config.policy.advisories.ignore-id` in `composer.json`** enthält nur
+  Hinweise ohne Obergrenze in der Datenbank, die laut Hinweis längst behoben
+  sind. Ohne die Liste gilt jede Contao-Version als betroffen und die CI kann
+  nichts installieren. Nie `block: false` setzen; vor jedem neuen Eintrag die
+  behobene Version prüfen
+  (`gh api repos/contao/contao/security-advisories/<GHSA>`). Das lokale
+  Composer 2.7 blockiert nicht, der Fehler zeigt sich also erst in der CI.
 
 ## Bundle-Struktur
 

@@ -17,6 +17,9 @@
 #### Sonstiges
 - PHPUnit-Tests für Controller, Voter und Callback, in der CI gegen Contao 5.3,
   5.7 und 6
+- `composer.json` nimmt zwölf Sicherheitshinweise zu `contao/core-bundle` ohne
+  Obergrenze aus, sonst installiert Composer keine Contao-Version (nur
+  Entwicklung und CI dieses Repos)
 
 ### v1.0.7 (10.12.2026)
 

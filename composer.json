@@ -49,6 +49,24 @@
             "contao-components/installer": true,
             "contao/manager-plugin": true,
             "php-http/discovery": false
+        },
+        "policy": {
+            "advisories": {
+                "ignore-id": {
+                    "PKSA-wjhx-cdbz-9x61": "No upper bound in the advisory data; fixed in Contao 5.3.42/5.6.5",
+                    "PKSA-3p5h-vgz7-458z": "No upper bound in the advisory data; fixed in Contao 5.3.42/5.6.5",
+                    "PKSA-66g4-yhz3-k3zh": "No upper bound in the advisory data; fixed in Contao 5.3.38/5.6.1",
+                    "PKSA-c2g8-xqxr-4cjw": "No upper bound in the advisory data; fixed in Contao 5.3.38/5.6.1",
+                    "PKSA-4m99-84h8-dntz": "No upper bound in the advisory data; fixed in Contao 5.3.38/5.6.1",
+                    "PKSA-pmyp-m45j-62p1": "No upper bound in the advisory data; fixed in Contao 5.3.30/5.5.6",
+                    "PKSA-5k7g-byhd-8xrm": "No upper bound in the advisory data; fixed in Contao 5.3.15/5.4.3",
+                    "PKSA-8psg-sb44-9n6y": "No upper bound in the advisory data; fixed in Contao 5.3.15/5.4.3",
+                    "PKSA-g1qg-mn7d-638g": "No upper bound in the advisory data; fixed in Contao 5.3.4",
+                    "PKSA-bxmw-zt4x-f182": "No upper bound in the advisory data; fixed in Contao 5.3.4",
+                    "PKSA-rk65-kfm6-21d9": "No upper bound in the advisory data; fixed in Contao 5.3.4",
+                    "PKSA-kc45-s13v-qqqk": "No upper bound in the advisory data; fixed in Contao 5.1.10"
+                }
+            }
         }
     },
     "scripts": {
