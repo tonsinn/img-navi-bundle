@@ -1,5 +1,17 @@
 # Changelog
 
+### v1.0.6 (10.12.2026)
+
+#### Barrierefreiheit
+- Kontrast auf hellen Motiven (WCAG 1.4.3): dunkle Box hinter der Beschriftung
+  zugeklappter Panels (`--imgnav-label-bg`) und eine mit dem Inhalt mitlaufende
+  Abdunklung hinter Titel, Text und Button (`--imgnav-scrim`). Gemessen auf
+  weißem Bild: Beschriftung 2,1:1 → 8,1:1, mobiler Titel 1,2:1 → 5,3:1, mobiler
+  Text 1,4:1 → 6,1:1. Die mobilen Werte hatte v1.0.5 bei langen Texten
+  verschlechtert (vorher 2,0:1 bzw. 2,5:1)
+- Bei dunkler Überschriftfarbe aus dem Backend werden die Hintergründe hinter
+  Beschriftung und Überschrift hell (`imgnav--title-dark`)
+
 ### v1.0.5 (10.12.2026)
 
 #### Barrierefreiheit

@@ -141,6 +141,11 @@ in CHANGELOG.md, offene Aufgaben in TODO.md.
   `tabindex="-1"` bleibt der Text immer fokussierbar; `updateScroller()` in
   `img-navi.js` setzt `0` nur bei offenem Panel *und* Überlauf. Den Kurztext nie
   wieder mit `overflow: hidden` auf eine feste Zeilenzahl kappen (WCAG 1.4.12).
+- **Schrift auf Fotos braucht einen eigenen Hintergrund, der mit ihr wandert.**
+  Der Verlauf `::after` ist nur unten dunkel; der Inhalt reicht je nach Textlänge
+  bis oben ins Panel. Deshalb `.imgnav__content::before` (`--imgnav-scrim`) und
+  die Box am Label (`--imgnav-label-bg`). Beides nicht unter 0,55 Deckkraft
+  senken, sonst fällt weiße Schrift auf weißem Motiv unter 4,5:1.
 - **CSS/JS werden über `{% add … to stylesheets|body %}` eingebunden.** Im
   Backend gibt Contao diese Blöcke nicht aus — die Editor-Vorschau ist deshalb
   bewusst ohne Styles. Das ist Core-Verhalten, kein Fehler.

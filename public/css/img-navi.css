@@ -32,6 +32,10 @@
     --imgnav-padding: 2rem;
     --imgnav-color: #fff;
     --imgnav-dim: rgba(0, 0, 0, 0.3);
+    /* Hintergründe, die den Kontrast der Schrift auch auf hellen Motiven
+       sichern (mind. 4,5:1 mit weißer Schrift); "transparent" schaltet sie ab */
+    --imgnav-label-bg: rgba(0, 0, 0, 0.55);   /* Box hinter der Beschriftung */
+    --imgnav-scrim: rgba(0, 0, 0, 0.55);      /* Fläche hinter Titel/Text/Button */
     --imgnav-gradient: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.35) 50%, rgba(0, 0, 0, 0) 100%);
     --imgnav-label-size: 0.9rem;
     --imgnav-label-inset: 0.75rem;
@@ -162,6 +166,12 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    /* content-box: das Padding darf die Textbreite nicht verkleinern, sonst
+       brechen waagerechte Beschriftungen in zusätzliche Zeilen um */
+    box-sizing: content-box;
+    padding: 0.35em 0.3em;
+    border-radius: 4px;
+    background: var(--imgnav-label-bg);
     pointer-events: none;
     transition: opacity 0.2s ease;
 }
@@ -178,7 +188,8 @@
     .imgnav--horizontal.imgnav--label-horizontal .imgnav__label {
         left: 50%;
         transform: translate(-50%, -50%);
-        width: calc(100% - 2 * var(--imgnav-label-inset));
+        width: max-content;
+        max-width: calc(100% - 2 * var(--imgnav-label-inset));
         white-space: normal;
         text-align: center;
         overflow-wrap: break-word;
@@ -206,6 +217,32 @@
     transform: translateY(1rem);
     pointer-events: none;
     transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Der Verlauf (::after) ist nur unten dunkel, der Inhalt reicht aber je nach
+   Textlänge und Bildschirm bis oben ins Panel. Die Fläche wandert deshalb mit
+   dem Inhalt mit und läuft darüber weich aus. z-index -1 bleibt innerhalb des
+   Stacking-Contexts von .imgnav__content, also über Bild und Overlays. */
+.imgnav__content::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -2.5rem calc(-1 * var(--imgnav-padding)) calc(-1 * var(--imgnav-padding));
+    background: linear-gradient(to bottom, transparent, var(--imgnav-scrim) 2.5rem);
+    pointer-events: none;
+}
+
+/* Dunkle Überschriftfarbe aus dem Backend: helle statt dunkle Hintergründe,
+   sonst stünde dunkle Schrift auf dunklem Grund */
+.imgnav--title-dark {
+    --imgnav-label-bg: rgba(255, 255, 255, 0.75);
+}
+
+.imgnav--title-dark .imgnav__title {
+    align-self: flex-start;
+    padding: 0.1em 0.3em;
+    border-radius: 4px;
+    background: var(--imgnav-label-bg);
 }
 
 .imgnav__title {
@@ -438,7 +475,8 @@
        Panel laufen und vom overflow abgeschnitten. */
     .imgnav__label {
         left: 1rem;
-        right: 1rem;
+        width: max-content;
+        max-width: calc(100% - 2rem - 0.6em);
         transform: translateY(-50%);
         max-height: calc(var(--imgnav-collapsed) - 1rem);
         overflow: hidden;

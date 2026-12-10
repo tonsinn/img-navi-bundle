@@ -103,7 +103,9 @@ class ImgNaviController extends AbstractContentElementController
         // img-navi.css greift (HtmlAttributes::addStyle entfernt leere Werte).
         $template->set('border_width', $this->getBorderWidth($model->imgNaviBorderWidth));
         $template->set('border_color', $this->getColor($model->imgNaviBorderColor));
-        $template->set('headline_color', $this->getColor($model->imgNaviHeadlineColor));
+        $headlineColor = $this->getColor($model->imgNaviHeadlineColor);
+        $template->set('headline_color', $headlineColor);
+        $template->set('headline_color_dark', $this->isDark($headlineColor));
         $buttonColor = $this->getColor($model->imgNaviButtonColor);
         $template->set('button_color', $buttonColor);
         $template->set('button_color_hover', $this->darken($buttonColor, 0.8));
@@ -133,6 +135,35 @@ class ImgNaviController extends AbstractContentElementController
         }
 
         return '#'.$hex;
+    }
+
+    /**
+     * Whether text in this colour needs a light rather than a dark backdrop.
+     * Uses the WCAG relative luminance; below 0.18 a colour has less contrast
+     * against the dark backdrop than against a light one.
+     */
+    private function isDark(string $color): bool
+    {
+        if ('' === $color) {
+            return false;
+        }
+
+        $hex = ltrim($color, '#');
+
+        if (3 === \strlen($hex)) {
+            $hex = $hex[0].$hex[0].$hex[1].$hex[1].$hex[2].$hex[2];
+        }
+
+        [$r, $g, $b] = array_map(
+            static function (string $part): float {
+                $value = hexdec($part) / 255;
+
+                return $value <= 0.04045 ? $value / 12.92 : (($value + 0.055) / 1.055) ** 2.4;
+            },
+            str_split($hex, 2),
+        );
+
+        return 0.2126 * $r + 0.7152 * $g + 0.0722 * $b < 0.18;
     }
 
     /**

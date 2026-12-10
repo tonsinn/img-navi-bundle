@@ -115,6 +115,8 @@ CSS custom properties, for example in the theme stylesheet:
 | `--imgnav-title-size` | `1.5rem` | Font size of the heading |
 | `--imgnav-text-lines` | `4` | Visible lines of the short text; longer text scrolls (below 768px it uses the free space in the panel) |
 | `--imgnav-border-width` / `--imgnav-border-color` | `2px` / `#fff` | Border around each panel |
+| `--imgnav-label-bg` | `rgba(0,0,0,.55)` | Box behind the label of a collapsed panel (contrast on light images) |
+| `--imgnav-scrim` | `rgba(0,0,0,.55)` | Shade behind title, text and button of the expanded panel |
 | `--imgnav-title-color` | same as `--imgnav-color` | Color of the heading and label |
 
 On heading color: the panel heading is an `h1`–`h6` and is therefore picked

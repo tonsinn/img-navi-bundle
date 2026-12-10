@@ -10,6 +10,7 @@
         @var string border_width  Rahmenbreite als CSS-Länge, z. B. "2px"
         @var string border_color  Rahmenfarbe, leer = Standard aus img-navi.css
         @var string headline_color, button_color, button_color_hover — dito
+        @var bool   headline_color_dark  dunkle Überschriftfarbe, braucht helle Hintergründe
         @var string height       Gesamthöhe als CSS-Länge, z. B. "600px"
         @var int    count        Anzahl tatsächlich ausgegebener Panels (max. max_items)
         @var int    initial      Nummer des zunächst geöffneten Panels (1-basiert, 0 = keines)
@@ -30,6 +31,7 @@
 {% set attributes = attrs(attributes|default)
     .addClass(['imgnav', "imgnav--#{layout}", "imgnav--label-#{label_layout}"])
     .addClass('imgnav--title-color', headline_color is not empty)
+    .addClass('imgnav--title-dark', headline_color_dark|default(false))
     .set('data-imgnav', true)
     .set('data-imgnav-layout', layout)
     .set('data-imgnav-initial', initial, initial > 0)

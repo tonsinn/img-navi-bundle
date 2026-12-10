@@ -86,20 +86,20 @@ Die drei häufigsten Stolpersteine:
 
 ## Letzter Stand
 
-**v1.0.5 ist veröffentlicht** (10.12.2026), auf GitHub und Packagist. Inhalt:
-Der Kurztext scrollt statt abgeschnitten zu werden, bekommt bei Überlauf einen
-Tab-Stopp, und der Panelinhalt ist höhenbegrenzt. v1.0.4 brachte zuvor die
-Tastaturbedienung (Panels ohne Link, Enter im Tap-Modus, Escape-Fokus).
+**v1.0.6 ist veröffentlicht** (10.12.2026), auf GitHub und Packagist. Inhalt:
+Kontrast auf hellen Motiven — Box hinter der Beschriftung, mitlaufende
+Abdunklung hinter dem Panelinhalt, helle Variante bei dunkler Überschriftfarbe.
+v1.0.4/v1.0.5 brachten zuvor Tastaturbedienung und scrollbaren Kurztext.
 
-Die Testinstallation auf dem Remote-Server läuft auf dem Stand von v1.0.5
-(über `bin/remote-install.sh` als Path-Repo, nicht als Packagist-Release); dort
-per Playwright/Chromium bei 1280, 600 und 320px geprüft. In `~/contao57` ist das
-Bundle als Path-Repo installiert; Testdaten dort werden nach jedem Test wieder
-gelöscht.
+Die Testinstallation auf dem Remote-Server läuft auf dem Stand von v1.0.6
+(über `bin/remote-install.sh` als Path-Repo, nicht als Packagist-Release). In
+`~/contao57` ist das Bundle als Path-Repo installiert; Testdaten dort werden
+nach jedem Test wieder gelöscht.
 
-Offen aus dem A11y-Audit: Kontrast auf hellen Motiven (TODO 5) sowie
-Screenreader-, Firefox- und Safari-Test (TODO 9). Übrige TODO-Punkte ohne
-Termindruck.
+Offen aus dem A11y-Audit: Screenreader-, Firefox- und Safari-Test (TODO 8).
+Noch nicht in einem laufenden Contao geprüft: dass eine dunkle Überschriftfarbe
+die Klasse `imgnav--title-dark` setzt (PHP und CSS sind einzeln geprüft).
+Übrige TODO-Punkte ohne Termindruck.
 
 Details: siehe CHANGELOG.md. Offene Punkte: siehe TODO.md.
 

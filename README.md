@@ -114,6 +114,8 @@ steuern, zum Beispiel im Theme-Stylesheet:
 | `--imgnav-title-size` | `1.5rem` | Schriftgröße der Überschrift |
 | `--imgnav-text-lines` | `4` | Sichtbare Zeilen des Kurztextes; längerer Text scrollt (unter 768px nutzt er den freien Platz im Panel) |
 | `--imgnav-border-width` / `--imgnav-border-color` | `2px` / `#fff` | Rahmen um jedes Panel |
+| `--imgnav-label-bg` | `rgba(0,0,0,.55)` | Box hinter der Beschriftung im zugeklappten Zustand (Kontrast auf hellen Motiven) |
+| `--imgnav-scrim` | `rgba(0,0,0,.55)` | Abdunklung hinter Titel, Text und Button im aufgeklappten Zustand |
 | `--imgnav-title-color` | wie `--imgnav-color` | Farbe von Überschrift und Beschriftung |
 
 Zur Überschriftfarbe: Die Panel-Überschrift ist ein `h1`–`h6` und wird deshalb
