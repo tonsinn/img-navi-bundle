@@ -91,7 +91,7 @@ Die drei häufigsten Stolpersteine:
 **v1.1.0 ist veröffentlicht** (10.12.2026), CI grün, die Demo (W205) läuft mit
 der Packagist-Version `^1.1`. Lokale Instanzen auf 5.7.17 bzw. 6.0.7.
 
-Nächster Schritt: nichts Dringendes; zwei Aufräumpunkte in TODO.md. Screenreader
+Nächster Schritt: nichts Dringendes; ein Aufräumpunkt in TODO.md. Screenreader
 und Safari werden erst bei Issues angegangen.
 
 Details: siehe CHANGELOG.md, Teil 9.

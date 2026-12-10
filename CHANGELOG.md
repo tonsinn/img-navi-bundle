@@ -603,3 +603,5 @@ Server: `composer.{json,lock}.bak-2026-12-10`, `backup__20261210131933.sql.gz`.
 - ~~GitHub-Repo abrunden~~ erledigt (10.12.2026): Website = Demo, sieben Topics
 - ~~Sichtprüfung im Backend~~ erledigt (10.12.2026), vom Nutzer auf der Demo
   (Contao 6.0.7) geprüft
+- ~~Ungenutzten Ordner `bundles/img-navi-bundle` auf der Demo entfernen~~ erledigt
+  (Teil 9)
