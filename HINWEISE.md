@@ -153,6 +153,9 @@ in CHANGELOG.md, offene Aufgaben in TODO.md.
 - **Tastatur darf den Fokus nie verlieren und braucht kein Zwei-Tap-Muster.**
   Escape setzt den Fokus auf den Wrapper (nie `blur()` auf `<body>`); ein Klick
   mit `event.detail === 0` folgt dem Link sofort, nur Berührungen öffnen zuerst.
+- **`isolation: isolate` am `.imgnav__panel` nicht entfernen.** Es hält die
+  `z-index`-Ebenen im Panel; ohne eigenen Stacking-Context läge der Inhalt über
+  Menüs oder fixierten Leisten der Seite.
 - **CSS/JS werden über `{% add … to stylesheets|body %}` eingebunden.** Im
   Backend gibt Contao diese Blöcke nicht aus — die Editor-Vorschau ist deshalb
   bewusst ohne Styles. Das ist Core-Verhalten, kein Fehler.

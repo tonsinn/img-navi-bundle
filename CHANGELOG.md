@@ -477,6 +477,28 @@ v1.0.6.
 - **Erst auf den Testserver, dann taggen:** ein Packagist-Release lässt sich
   nicht sauber zurückholen (so ab v1.0.5).
 
+## Aktueller Stand (10.12.2026, Teil 8)
+
+Nachlauf zum A11y-Audit aus Teil 7. v1.0.7 veröffentlicht: der Textschatten auf
+der hellen Label-Box ist weg, und der falsche CSS-Kommentar zu
+`isolation: isolate` ist richtiggestellt. Die Zeile bleibt nötig: ohne sie
+schlägt der Panelinhalt durch Seitenelemente mit `z-index: 1` (im Browser mit
+und ohne nachgestellt). Vor dem Taggen auf `img-navi.tonsinn.de` ausgerollt,
+`lint:twig` sauber, CSS identisch mit dem Release, Packagist zeigt v1.0.7.
+
+Danach hat der Nutzer Firefox selbst geprüft (in Ordnung). Screenreader und
+Safari sind ungetestet und wurden aus dem Backlog gestrichen. Die Archivzeilen
+zu v1.0.7 und Firefox tragen noch „Teil 7“, weil sie vor diesem Abschnitt
+entstanden sind.
+
+### Geänderte/erstellte Dateien — Session 10.12.2026 (Teil 8)
+- `public/css/img-navi.css` — Kommentar zu `isolation: isolate`
+- `CHANGELOG.md`, `CLAUDE.md`, `TODO.md`, `HINWEISE.md` — Doku
+
+### Entscheidung — Teil 8
+- **Screenreader und Safari erst bei gemeldeten Issues.** Entscheidung des
+  Nutzers; was dann zuerst anzusehen ist, steht in der Archivzeile.
+
 ## Abgeschlossene Punkte (Archiv)
 
 - ~~Bundle-Konzept definieren~~ erledigt (Teil 1, siehe `docs/vorbild.md`)
@@ -506,3 +528,8 @@ v1.0.6.
   (Teil 7, v1.0.7)
 - ~~A11y-Stand in Firefox prüfen~~ erledigt (Teil 7; vom Nutzer geprüft, in
   Ordnung)
+- ~~Screenreader- und Safari-Test~~ gestrichen, **nicht getestet** (Teil 8):
+  Entscheidung des Nutzers, erst zu handeln, wenn Issues dazu gemeldet werden.
+  Bei einem Issue ansehen: ob VoiceOver/TalkBack beim Aktivieren eines Links
+  `event.detail === 0` liefern, ob der scrollbare Kurztext (Tab-Stopp ohne
+  Rolle/Namen) sinnvoll vorgelesen wird und ob Safari ihn per Tastatur erreicht

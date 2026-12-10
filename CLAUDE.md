@@ -87,14 +87,13 @@ Die drei häufigsten Stolpersteine:
 ## Letzter Stand
 
 **v1.0.7 ist veröffentlicht** (GitHub, Packagist) und läuft auf dem Testserver
-(als Path-Repo). v1.0.4–v1.0.6 haben die Punkte aus dem A11y-Audit behoben:
-Tastatur, scrollbarer Kurztext, Kontrast; v1.0.7 ist eine Kleinigkeit dazu
-(Textschatten, CSS-Kommentar).
+(als Path-Repo). Das A11y-Audit ist abgearbeitet (v1.0.4–v1.0.7); Firefox ist
+geprüft. Screenreader und Safari sind ungetestet; hier wird erst gehandelt, wenn
+Issues gemeldet werden.
 
-Firefox ist geprüft (in Ordnung). Offen: Screenreader- und Safari-Test an echten
-Geräten (TODO 8). Übrige TODO-Punkte ohne Termindruck.
+Nächster Schritt: nichts Dringendes, die TODO-Punkte haben keinen Termindruck.
 
-Details: siehe CHANGELOG.md, Teil 7. Offene Punkte: siehe TODO.md.
+Details: siehe CHANGELOG.md, Teil 8. Offene Punkte: siehe TODO.md.
 
 ---
 
