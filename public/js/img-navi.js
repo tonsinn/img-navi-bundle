@@ -40,9 +40,33 @@
         return hoverNone.matches || narrow.matches;
     }
 
+    /**
+     * Scrollbarer Kurztext: nur dann ein Tab-Stopp, wenn das Panel offen ist
+     * und der Text tatsächlich überläuft – sonst käme man mit der Tastatur nicht
+     * an den Rest (WCAG 2.1.1). Das Template setzt tabindex="-1" auf den Text.
+     * Das ist wichtig: Chrome macht scrollbare Bereiche von sich aus fokussierbar
+     * und entzieht den Fokus wieder, sobald der Text beim Aufklappen des Panels
+     * nicht mehr überläuft – der Fokus fiele dann auf <body>. Mit tabindex=-1
+     * bleibt der Text immer fokussierbar, nur seine Position in der
+     * Tab-Reihenfolge ändert sich.
+     */
+    function updateScroller(panel) {
+        var text = panel.querySelector('.imgnav__text');
+
+        if (!text) {
+            return;
+        }
+
+        var open = panel.classList.contains('is-active') || panel.matches(':focus-within');
+        var overflows = text.scrollHeight > text.clientHeight + 1;
+
+        text.setAttribute('tabindex', open && overflows ? '0' : '-1');
+    }
+
     function setActive(root, panel) {
         root.panels.forEach(function (candidate) {
             candidate.classList.toggle('is-active', candidate === panel);
+            updateScroller(candidate);
         });
 
         root.container.classList.toggle('has-active', Boolean(panel));
@@ -129,6 +153,15 @@
         roots.push(root);
 
         panels.forEach(function (panel) {
+            // Beim Aufklappen ändert sich die Breite und damit, ob der Text überläuft
+            var text = panel.querySelector('.imgnav__text');
+
+            if (text && window.ResizeObserver) {
+                new ResizeObserver(function () {
+                    updateScroller(panel);
+                }).observe(text);
+            }
+
             // Zeigergeräte: Überfahren öffnet das Panel
             panel.addEventListener('mouseenter', function () {
                 if (isTapMode()) {

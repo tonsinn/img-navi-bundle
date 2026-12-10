@@ -112,7 +112,7 @@ steuern, zum Beispiel im Theme-Stylesheet:
 | `--imgnav-label-size` | `0.9rem` | Schriftgröße der Beschriftung im zugeklappten Zustand |
 | `--imgnav-label-inset` | `0.75rem` | Seitlicher Abstand der waagerechten Beschriftung zum Panelrand |
 | `--imgnav-title-size` | `1.5rem` | Schriftgröße der Überschrift |
-| `--imgnav-text-lines` | `4` | Maximale Zeilenzahl des Kurztextes |
+| `--imgnav-text-lines` | `4` | Sichtbare Zeilen des Kurztextes; längerer Text scrollt (unter 768px nutzt er den freien Platz im Panel) |
 | `--imgnav-border-width` / `--imgnav-border-color` | `2px` / `#fff` | Rahmen um jedes Panel |
 | `--imgnav-title-color` | wie `--imgnav-color` | Farbe von Überschrift und Beschriftung |
 

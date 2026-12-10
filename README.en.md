@@ -113,7 +113,7 @@ CSS custom properties, for example in the theme stylesheet:
 | `--imgnav-label-size` | `0.9rem` | Font size of the label in the collapsed state |
 | `--imgnav-label-inset` | `0.75rem` | Side spacing of the horizontal label from the panel edge |
 | `--imgnav-title-size` | `1.5rem` | Font size of the heading |
-| `--imgnav-text-lines` | `4` | Maximum number of lines of the short text |
+| `--imgnav-text-lines` | `4` | Visible lines of the short text; longer text scrolls (below 768px it uses the free space in the panel) |
 | `--imgnav-border-width` / `--imgnav-border-color` | `2px` / `#fff` | Border around each panel |
 | `--imgnav-title-color` | same as `--imgnav-color` | Color of the heading and label |
 

@@ -1,5 +1,18 @@
 # Changelog
 
+### v1.0.5 (10.12.2026)
+
+#### Barrierefreiheit
+- Der Kurztext wird nicht mehr auf `--imgnav-text-lines` abgeschnitten, sondern
+  scrollt (`overflow-y: auto`). Bei hohem Zoom, schmalen Panels oder erhöhtem
+  Textabstand ging bisher Text verloren (WCAG 1.4.4/1.4.12)
+- Ein überlaufender Text ist per Tastatur erreichbar (Tab-Stopp, sobald das
+  Panel offen ist und der Text überläuft; Pfeiltasten/Ende scrollen)
+- Unter 768 px entfällt die Zeilenobergrenze: der Text nutzt den freien Platz im
+  Panel und scrollt erst, wenn der nicht reicht
+- `.imgnav__content` ist jetzt höhenbegrenzt (Flex-Spalte): Titel und Button
+  bleiben immer im Panel, der Text gibt als Erstes nach
+
 ### v1.0.4 (09.12.2026)
 
 #### Barrierefreiheit

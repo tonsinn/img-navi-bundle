@@ -196,6 +196,12 @@
     bottom: var(--imgnav-padding);
     left: var(--imgnav-padding);
     z-index: 2;
+    /* Der Inhalt darf nie höher werden als das Panel (sonst liefe der Titel
+       oben heraus und würde abgeschnitten). Titel und Button behalten ihre
+       Höhe, der Text in der Mitte gibt als Erstes nach und scrollt. */
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100% - 2 * var(--imgnav-padding));
     opacity: 0;
     transform: translateY(1rem);
     pointer-events: none;
@@ -203,6 +209,7 @@
 }
 
 .imgnav__title {
+    flex: none;
     margin: 0 0 0.5em;
     font-size: var(--imgnav-title-size);
     line-height: 1.2;
@@ -228,10 +235,24 @@
     color: var(--imgnav-title-color) !important;
 }
 
+/* Kurztext: zeigt höchstens --imgnav-text-lines Zeilen und scrollt danach.
+   Nichts wird mehr verschluckt (WCAG 1.4.4/1.4.12): bei hohem Zoom, schmalen
+   Panels oder erhöhtem Textabstand bleibt der Rest per Scrollen erreichbar.
+   min-height: 0 lässt den Text innerhalb von .imgnav__content als Erstes
+   schrumpfen. */
 .imgnav__text {
+    flex: 0 1 auto;
+    min-height: 0;
     max-height: calc(var(--imgnav-text-lines) * 1.5em);
-    overflow: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
     line-height: 1.5;
+}
+
+/* Der Text ist per Tastatur fokussierbar, sobald er scrollt (siehe img-navi.js) */
+.imgnav__text:focus-visible {
+    outline: 2px solid var(--imgnav-color);
+    outline-offset: 2px;
 }
 
 .imgnav__text p {
@@ -244,6 +265,9 @@
 
 .imgnav__btn {
     display: inline-block;
+    /* Flex-Kind: nicht auf volle Breite strecken, nicht schrumpfen */
+    align-self: flex-start;
+    flex: none;
     margin-top: 1rem;
     padding: 0.6em 1.4em;
     background: var(--imgnav-btn-bg);
@@ -427,6 +451,15 @@
         right: 1rem;
         bottom: 1rem;
         left: 1rem;
+        max-height: calc(100% - 2rem);
+    }
+
+    /* Gestapelt ist das Panel meist nur ~20rem hoch, aber der Text bricht in
+       einer schmalen Spalte stark um. Statt in einem winzigen 4-Zeilen-Fenster
+       zu scrollen, nutzt der Text den freien Platz im Panel (begrenzt durch
+       .imgnav__content) und scrollt erst, wenn der nicht reicht. */
+    .imgnav__text {
+        max-height: none;
     }
 
     .imgnav__title {

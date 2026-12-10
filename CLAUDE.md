@@ -86,23 +86,22 @@ Die drei häufigsten Stolpersteine:
 
 ## Letzter Stand
 
-**v1.0.4 ist veröffentlicht**, auf GitHub und Packagist (Tag gepusht am
-09.12.2026). Inhalt: Barrierefreiheit der Tastaturbedienung — Panels ohne Link
-sind per Tab erreichbar (`tabindex="0"`, schwarz-weiß-schwarzer Fokusring auf
-`::before`), im Tap-Modus folgt Enter dem Link sofort (`event.detail === 0`),
-Escape setzt den Fokus auf den Wrapper statt auf `<body>`. In DDEV mit
-Playwright/Chromium geprüft (Desktop, 600px, Touch); nicht getestet sind
-Screenreader auf Touch-Geräten sowie Firefox/Safari.
+**v1.0.5 ist veröffentlicht** (10.12.2026), auf GitHub und Packagist. Inhalt:
+Der Kurztext scrollt statt abgeschnitten zu werden, bekommt bei Überlauf einen
+Tab-Stopp, und der Panelinhalt ist höhenbegrenzt. v1.0.4 brachte zuvor die
+Tastaturbedienung (Panels ohne Link, Enter im Tap-Modus, Escape-Fokus).
 
-Die Testinstallation auf dem Remote-Server läuft noch auf v1.0.1 (Update
-optional). In `~/contao57` ist das Bundle jetzt als Path-Repo installiert
-(`composer.json`, Migration gelaufen); die Testdaten sind entfernt.
+Die Testinstallation auf dem Remote-Server läuft auf dem Stand von v1.0.5
+(über `bin/remote-install.sh` als Path-Repo, nicht als Packagist-Release); dort
+per Playwright/Chromium bei 1280, 600 und 320px geprüft. In `~/contao57` ist das
+Bundle als Path-Repo installiert; Testdaten dort werden nach jedem Test wieder
+gelöscht.
 
-Offen aus dem A11y-Audit: abgeschnittener Text bei Zoom/Textabstand und der
-Kontrast auf hellen Motiven — siehe TODO.md (Punkte 5 und 9). Übrige
-TODO-Punkte ohne Termindruck.
+Offen aus dem A11y-Audit: Kontrast auf hellen Motiven (TODO 5) sowie
+Screenreader-, Firefox- und Safari-Test (TODO 9). Übrige TODO-Punkte ohne
+Termindruck.
 
-Details: siehe CHANGELOG.md, Abschnitt v1.0.4. Offene Punkte: siehe TODO.md.
+Details: siehe CHANGELOG.md. Offene Punkte: siehe TODO.md.
 
 ---
 

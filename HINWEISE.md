@@ -134,6 +134,13 @@ in CHANGELOG.md, offene Aufgaben in TODO.md.
   sie eine Breitenbegrenzung plus `overflow-wrap: break-word` und
   `hyphens: auto`, sonst wird sie vom `overflow: hidden` des Panels
   abgeschnitten.
+- **Der scrollbare Kurztext trägt `tabindex="-1"`, das Skript schaltet auf `0`.**
+  Chrome macht scrollbare Bereiche von sich aus fokussierbar und entzieht den
+  Fokus wieder, sobald der Bereich nicht mehr überläuft — beim Aufklappen eines
+  Panels passiert genau das, der Fokus fiele auf `<body>`. Mit explizitem
+  `tabindex="-1"` bleibt der Text immer fokussierbar; `updateScroller()` in
+  `img-navi.js` setzt `0` nur bei offenem Panel *und* Überlauf. Den Kurztext nie
+  wieder mit `overflow: hidden` auf eine feste Zeilenzahl kappen (WCAG 1.4.12).
 - **CSS/JS werden über `{% add … to stylesheets|body %}` eingebunden.** Im
   Backend gibt Contao diese Blöcke nicht aus — die Editor-Vorschau ist deshalb
   bewusst ohne Styles. Das ist Core-Verhalten, kein Fehler.

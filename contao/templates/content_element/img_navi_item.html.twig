@@ -84,7 +84,7 @@
             {% if text %}
                 {% with {rich_text: {
                     text: text,
-                    attributes: attrs().addClass('imgnav__text')
+                    attributes: attrs().addClass('imgnav__text').set('tabindex', '-1')
                 }} %}
                     {{ block('rich_text_component') }}
                 {% endwith %}
