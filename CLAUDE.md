@@ -88,14 +88,13 @@ Die drei häufigsten Stolpersteine:
 
 ## Letzter Stand
 
-**v1.1.0** (10.12.2026): Panel-Voter, `h3`-Vorbelegung, automatische
-Button-Schriftfarbe, deckende Boxen, PHPUnit-Tests mit CI-Job. Backend auf der
-Demo geprüft. Veröffentlicht; die Demo (W205) läuft seit 10.12.2026 mit der
-Packagist-Version `^1.1`.
+**v1.1.0 ist veröffentlicht** (10.12.2026), CI grün, die Demo (W205) läuft mit
+der Packagist-Version `^1.1`. Lokale Instanzen auf 5.7.17 bzw. 6.0.7.
 
-Offen: keine TODOs. Screenreader und Safari werden erst bei Issues angegangen.
+Nächster Schritt: nichts Dringendes; zwei Aufräumpunkte in TODO.md. Screenreader
+und Safari werden erst bei Issues angegangen.
 
-Details: siehe CHANGELOG.md.
+Details: siehe CHANGELOG.md, Teil 9.
 
 ---
 

@@ -520,6 +520,41 @@ entstanden sind.
 - **Screenreader und Safari erst bei gemeldeten Issues.** Entscheidung des
   Nutzers; was dann zuerst anzusehen ist, steht in der Archivzeile.
 
+## Aktueller Stand (10.12.2026, Teil 9)
+
+Die offenen TODOs abgearbeitet und als v1.1.0 veröffentlicht: Panel-Voter,
+`h3`-Vorbelegung, lesbare Button- und Überschriftfarben, PHPUnit-Tests mit
+CI-Job, GitHub-„About“. Der erste CI-Lauf war zweimal lehrreich: Composer
+installierte wegen Sicherheitshinweisen ohne Obergrenze keine Contao-Version,
+danach lief der Voter unter Contao 6 in einen Fatal Error. In DDEV (5.7) war
+das nicht aufgefallen. Beides behoben, CI vollständig grün. Template-Overrides
+und -Varianten in DDEV gerendert; die Backend-Prüfung hat der Nutzer auf der
+Demo gemacht.
+
+Außerdem die lokalen Instanzen aktualisiert (`contao57` und `contao57test` auf
+5.7.17, `contao60` auf 6.0.7, je mit Snapshot `pre-update-2026-12-10`). In
+`contao57test` blieb die Löschung der Spalte `tl_belegungsplan_feiertage.jsonData`
+bewusst aus. Die Demo (W205, Contao 6.0.7) von `@dev` auf die Packagist-Version
+`^1.1` umgestellt und die Pakete mit Sicherheitshinweisen aktualisiert (u. a.
+`webauthn` 5.3.18); `composer audit` meldet dort nichts. Sicherungen auf dem
+Server: `composer.{json,lock}.bak-2026-12-10`, `backup__20261210131933.sql.gz`.
+
+### Geänderte/erstellte Dateien — Session 10.12.2026 (Teil 9)
+- `src/Security/Voter/ImgNaviItemNestingVoter.php` — neu
+- `src/EventListener/DataContainer/ImgNaviItemHeadlineListener.php` — neu
+- `src/Controller/ContentElement/ImgNaviController.php` — Farblogik
+- `contao/templates/content_element/img_navi.html.twig`, `public/css/img-navi.css`,
+  `contao/languages/{de,en}/tl_content.xlf` — Farben
+- `tests/`, `phpunit.xml.dist`, `composer.json`, `.github/workflows/ci.yml`,
+  `.gitattributes`, `.gitignore` — Tests und CI
+- READMEs, `CHANGELOG.md`, `CLAUDE.md`, `TODO.md`, `HINWEISE.md` — Doku
+
+### Entscheidung — Teil 9
+- **Button-Schriftfarbe automatisch statt neues Feld.**
+- **Nur die fehlerhaft eingetragenen Sicherheitshinweise ausnehmen**, die
+  Composer-Sperre nie ganz abschalten (Bundle und lokale Instanzen).
+- **Demo läuft mit der veröffentlichten Version**, nicht mehr als Path-Repo.
+
 ## Abgeschlossene Punkte (Archiv)
 
 - ~~Bundle-Konzept definieren~~ erledigt (Teil 1, siehe `docs/vorbild.md`)
