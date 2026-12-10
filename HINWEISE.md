@@ -16,10 +16,12 @@ in CHANGELOG.md, offene Aufgaben in TODO.md.
   `renderNested…()`; die Beschränkung erfolgt über
   `nestedFragments: ['allowedTypes' => […]]`.
 - **DCA-Paletten müssen vollständig sein**, sonst rendert das Backend nicht.
-- **Eigene DataContainer-Voter verweigern nur oder enthalten sich.** Contao
-  entscheidet nach Priorität: ein `ACCESS_GRANTED` (etwa aus der Symfony-Klasse
-  `Voter`) würde die Prüfungen des Cores übergehen. Siehe
-  `ImgNaviItemNestingVoter`; Lesen, Bearbeiten und Löschen bleiben erlaubt.
+- **Eigene DataContainer-Voter erben von `AbstractDataContainerVoter`.** Sie
+  verweigern dann nur oder enthalten sich (ein `ACCESS_GRANTED` würde die
+  Prüfungen des Cores übergehen), und die Basisklasse deckt die
+  `vote()`-Signaturen aller Symfony-Versionen ab. `VoterInterface` direkt zu
+  implementieren, bricht unter Contao 6 (Symfony 8) mit Fatal Error – in DDEV
+  mit 5.7 fällt das nicht auf. Siehe `ImgNaviItemNestingVoter`.
 - **Tests müssen auch mit Contao 5.3 laufen.** Dessen `core-bundle` verlangt
   `nikic/php-parser` 4, deshalb `phpunit ^10.5 || ^11.5` (11.5 allein ist dort
   nicht installierbar).

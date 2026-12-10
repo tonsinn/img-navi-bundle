@@ -12,7 +12,6 @@ declare(strict_types=1);
 
 namespace Tonsinn\ImgNaviBundle\Tests\Controller;
 
-use Contao\ContentModel;
 use Contao\CoreBundle\Fragment\Reference\ContentElementReference;
 use Contao\CoreBundle\Twig\FragmentTemplate;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -20,9 +19,12 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Tonsinn\ImgNaviBundle\Controller\ContentElement\ImgNaviController;
+use Tonsinn\ImgNaviBundle\Tests\CreatesContentModel;
 
 class ImgNaviControllerTest extends TestCase
 {
+    use CreatesContentModel;
+
     public function testUsesTheDefaultsForAnUnconfiguredElement(): void
     {
         $data = $this->render([], 3);
@@ -148,8 +150,7 @@ class ImgNaviControllerTest extends TestCase
 
     private function render(array $row, int $panels): array
     {
-        $model = (new \ReflectionClass(ContentModel::class))->newInstanceWithoutConstructor();
-        (new \ReflectionProperty(ContentModel::class, 'arrData'))->setValue($model, $row);
+        $model = $this->createContentModel($row);
 
         $template = new FragmentTemplate('content_element/img_navi', static fn (): Response => new Response());
         $references = [];

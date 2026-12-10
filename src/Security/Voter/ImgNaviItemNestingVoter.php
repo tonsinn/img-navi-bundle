@@ -12,12 +12,13 @@ declare(strict_types=1);
 
 namespace Tonsinn\ImgNaviBundle\Security\Voter;
 
-use Contao\CoreBundle\Security\ContaoCorePermissions;
 use Contao\CoreBundle\Security\DataContainer\CreateAction;
+use Contao\CoreBundle\Security\DataContainer\DeleteAction;
+use Contao\CoreBundle\Security\DataContainer\ReadAction;
 use Contao\CoreBundle\Security\DataContainer\UpdateAction;
+use Contao\CoreBundle\Security\Voter\DataContainer\AbstractDataContainerVoter;
 use Doctrine\DBAL\Connection;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
-use Symfony\Component\Security\Core\Authorization\Voter\VoterInterface;
 use Tonsinn\ImgNaviBundle\Controller\ContentElement\ImgNaviController;
 use Tonsinn\ImgNaviBundle\Controller\ContentElement\ImgNaviItemController;
 
@@ -26,34 +27,36 @@ use Tonsinn\ImgNaviBundle\Controller\ContentElement\ImgNaviItemController;
  * already restricts which types may be nested in the wrapper, but not where
  * else a panel may be used – outside the wrapper it renders without its styles.
  *
- * The voter only ever denies or abstains. Reading, editing and deleting panels
- * that are already misplaced stays possible, so editors can clean them up.
+ * Reading, editing and deleting panels that are already misplaced stays
+ * possible, so editors can clean them up. The base class only ever denies or
+ * abstains and takes care of the different vote() signatures of Symfony.
  */
-class ImgNaviItemNestingVoter implements VoterInterface
+class ImgNaviItemNestingVoter extends AbstractDataContainerVoter
 {
     public function __construct(private readonly Connection $connection)
     {
     }
 
-    public function vote(TokenInterface $token, mixed $subject, array $attributes): int
+    protected function getTable(): string
     {
-        if (!\in_array(ContaoCorePermissions::DC_PREFIX.'tl_content', $attributes, true)) {
-            return self::ACCESS_ABSTAIN;
-        }
+        return 'tl_content';
+    }
 
-        if ($subject instanceof CreateAction) {
+    protected function hasAccess(TokenInterface $token, CreateAction|DeleteAction|ReadAction|UpdateAction $action): bool
+    {
+        if ($action instanceof CreateAction) {
             $current = [];
-        } elseif ($subject instanceof UpdateAction) {
-            $current = $subject->getCurrent();
+        } elseif ($action instanceof UpdateAction) {
+            $current = $action->getCurrent();
         } else {
-            return self::ACCESS_ABSTAIN;
+            return true;
         }
 
-        $new = $subject->getNew() ?? [];
+        $new = $action->getNew() ?? [];
 
         // An update that neither moves the element nor changes its type
-        if ($subject instanceof UpdateAction && !array_intersect_key($new, ['type' => 1, 'pid' => 1, 'ptable' => 1])) {
-            return self::ACCESS_ABSTAIN;
+        if ($action instanceof UpdateAction && !array_intersect_key($new, ['type' => 1, 'pid' => 1, 'ptable' => 1])) {
+            return true;
         }
 
         $type = $new['type'] ?? $current['type'] ?? null;
@@ -61,18 +64,18 @@ class ImgNaviItemNestingVoter implements VoterInterface
 
         // Without a parent table there is no place to judge
         if (ImgNaviItemController::TYPE !== $type || null === $ptable || '' === $ptable) {
-            return self::ACCESS_ABSTAIN;
+            return true;
         }
 
         if ('tl_content' !== $ptable) {
-            return self::ACCESS_DENIED;
+            return false;
         }
 
         $parentType = $this->connection->fetchOne(
             'SELECT type FROM tl_content WHERE id = ?',
-            [(int) $subject->getNewPid()],
+            [(int) $action->getNewPid()],
         );
 
-        return ImgNaviController::TYPE === $parentType ? self::ACCESS_ABSTAIN : self::ACCESS_DENIED;
+        return ImgNaviController::TYPE === $parentType;
     }
 }

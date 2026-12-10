@@ -12,7 +12,6 @@ declare(strict_types=1);
 
 namespace Tonsinn\ImgNaviBundle\Tests\Controller;
 
-use Contao\ContentModel;
 use Contao\CoreBundle\Image\Studio\FigureBuilder;
 use Contao\CoreBundle\Image\Studio\Studio;
 use Contao\CoreBundle\InsertTag\InsertTagParser;
@@ -21,9 +20,12 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Tonsinn\ImgNaviBundle\Controller\ContentElement\ImgNaviItemController;
+use Tonsinn\ImgNaviBundle\Tests\CreatesContentModel;
 
 class ImgNaviItemControllerTest extends TestCase
 {
+    use CreatesContentModel;
+
     public function testRendersAPanelWithoutImageAndLink(): void
     {
         $data = $this->render(['text' => '<p>Hello</p>']);
@@ -58,8 +60,7 @@ class ImgNaviItemControllerTest extends TestCase
 
     private function render(array $row): array
     {
-        $model = (new \ReflectionClass(ContentModel::class))->newInstanceWithoutConstructor();
-        (new \ReflectionProperty(ContentModel::class, 'arrData'))->setValue($model, $row);
+        $model = $this->createContentModel($row);
 
         $builder = $this->createStub(FigureBuilder::class);
 
