@@ -1,6 +1,6 @@
 # Changelog
 
-### Unreleased
+### v1.1.0 (10.12.2026)
 
 #### Neu
 - Panels lassen sich nur noch innerhalb einer Bildnavigation anlegen oder dorthin
@@ -566,3 +566,5 @@ entstanden sind.
 - ~~Button-Textfarbe und mittelhelle Überschriftfarben~~ erledigt (10.12.2026),
   automatisch ohne neues Feld
 - ~~GitHub-Repo abrunden~~ erledigt (10.12.2026): Website = Demo, sieben Topics
+- ~~Sichtprüfung im Backend~~ erledigt (10.12.2026), vom Nutzer auf der Demo
+  (Contao 6.0.7) geprüft

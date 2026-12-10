@@ -22,7 +22,7 @@ to `tl_content`.
 ## Requirements
 
 - PHP 8.2 to 8.5
-- Contao 5.3 or newer, including Contao 6 (tested with 5.7.13 and 6.0.0)
+- Contao 5.3 or newer, including Contao 6 (tested with 5.7.17 and 6.0.7)
 - Works with both Twig page layouts and the classic `fe_page`
 
 ## Usage

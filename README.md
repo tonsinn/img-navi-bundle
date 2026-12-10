@@ -22,7 +22,7 @@ Danach die **Datenbank aktualisieren** (Contao Manager → Wartung, oder
 ## Anforderungen
 
 - PHP 8.2 bis 8.5
-- Contao 5.3 oder neuer, einschließlich Contao 6 (getestet mit 5.7.13 und 6.0.0)
+- Contao 5.3 oder neuer, einschließlich Contao 6 (getestet mit 5.7.17 und 6.0.7)
 - Funktioniert sowohl mit Twig-Seitenlayouts als auch mit klassischem `fe_page`
 
 ## Verwendung

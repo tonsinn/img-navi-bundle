@@ -8,7 +8,7 @@ Vendor: Tonsinn, Namespace: `Tonsinn\ImgNaviBundle`.
 - **Packagist**: `tonsinn/img-navi-bundle`
 - **PHP-Namespace**: `Tonsinn\ImgNaviBundle`
 - **Bundle-Klasse**: `TonsinnImgNaviBundle` (Asset-Pfad `bundles/tonsinnimgnavi/`)
-- **Contao-Kompatibilität**: Contao 5.3+ und Contao 6 (getestet: 5.7.13, 6.0.0)
+- **Contao-Kompatibilität**: Contao 5.3+ und Contao 6 (getestet: 5.7.17, 6.0.7)
 - **Git-Tag für Packagist**: nach Push eines Tags `vX.Y.Z` automatisch
 
 ## Elemente
@@ -38,7 +38,8 @@ img-navi/
     ├── ContaoManager/Plugin.php
     ├── Controller/ContentElement/
     ├── DependencyInjection/
-    └── EventListener/DataContainer/
+    ├── EventListener/DataContainer/
+    └── Security/Voter/
 ```
 
 **Wichtig:** `contao/` und `public/` liegen im Bundle-Root (nicht unter
@@ -87,14 +88,14 @@ Die drei häufigsten Stolpersteine:
 
 ## Letzter Stand
 
-**v1.0.7 ist veröffentlicht** und läuft auf der Demo. Auf main, aber
-unveröffentlicht (CHANGELOG „Unreleased“): Panel-Voter, `h3`-Vorbelegung,
-automatische Button-Schriftfarbe, deckende Boxen, PHPUnit-Tests mit CI-Job.
-GitHub „About“ ist gesetzt.
+**v1.1.0** (10.12.2026): Panel-Voter, `h3`-Vorbelegung, automatische
+Button-Schriftfarbe, deckende Boxen, PHPUnit-Tests mit CI-Job. Backend auf der
+Demo geprüft. Die Demo läuft noch als `@dev` (Path-Repo); Umstellung auf die
+Packagist-Version `^1.1` ist vorgeschlagen, aber nicht entschieden.
 
-Nächster Schritt: Sichtprüfung im Backend (TODO 1), dann releasen. Screenreader und Safari werden erst bei Issues angegangen.
+Offen: keine TODOs. Screenreader und Safari werden erst bei Issues angegangen.
 
-Details: siehe CHANGELOG.md. Offene Punkte: siehe TODO.md.
+Details: siehe CHANGELOG.md.
 
 ---
 
