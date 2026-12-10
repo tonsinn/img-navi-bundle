@@ -34,6 +34,9 @@ to `tl_content`.
    element and create 2 to 6 elements of type **Image navigation panel**
    there.
 
+Panels are only offered inside the image navigation; their headline is
+preselected as `h3`.
+
 ### Fields of the image navigation
 
 | Field | Meaning |
@@ -46,7 +49,7 @@ to `tl_content`.
 | Border width | Width of the border around each panel in pixels (default 2, `0` = no border) |
 | Border color | Color of the border. Empty = default (white) |
 | Heading color | Applies to the heading in the expanded panel **and** the label in the collapsed state. A color chosen here also overrides the theme's heading rules. Empty = default (white) |
-| Button color | Background color of the buttons; the hover color is derived from it (20% darker). Empty = default (blue) |
+| Button color | Background color of the buttons. Hover color and text color are derived from it: white text, black on light buttons. Empty = default (blue) |
 
 Both options can be combined: with a start panel *and* "keep open," exactly
 one panel is always open — the chosen one on load, then whichever was last
@@ -129,8 +132,9 @@ chosen in the backend, it takes precedence over all theme rules.
 
 The colors set in the backend are output as custom properties on the
 wrapper; an empty field omits the property, so the default applies. The text
-color of the buttons has no dedicated field — it can be adjusted via
-`--imgnav-btn-color` if a light button background is chosen.
+color of the buttons has no dedicated field: on a light button background it
+turns black automatically. Mid-tone headline colors get an opaque instead of a
+translucent box so they stay readable.
 
 For further changes, the templates `content_element/img_navi.html.twig` and
 `content_element/img_navi_item.html.twig` can be overridden in the project's
@@ -160,6 +164,13 @@ width — the display stays correct, but the expand effect is weaker.
 
 Recommended: **1600 × 900 in "crop" mode** without additional pixel
 densities.
+
+## Development
+
+```bash
+composer install
+composer test
+```
 
 ## Changelog
 

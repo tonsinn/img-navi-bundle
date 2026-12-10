@@ -55,8 +55,8 @@
         <target>Farbe der Buttons</target>
       </trans-unit>
       <trans-unit id="tl_content.imgNaviButtonColor.1">
-        <source>Background colour of the buttons. The hover colour is derived from it automatically. Leave empty to use the default (blue).</source>
-        <target>Hintergrundfarbe der Buttons. Die Farbe beim Überfahren wird daraus automatisch abgeleitet. Leer lassen für den Standard (Blau).</target>
+        <source>Background colour of the buttons. The hover colour and the text colour (white or black) are derived from it automatically. Leave empty to use the default (blue).</source>
+        <target>Hintergrundfarbe der Buttons. Die Farbe beim Überfahren und die Schriftfarbe (Weiß oder Schwarz) werden daraus automatisch abgeleitet. Leer lassen für den Standard (Blau).</target>
       </trans-unit>
       <trans-unit id="tl_content.imgNaviLabel.0">
         <source>Headline while collapsed</source>

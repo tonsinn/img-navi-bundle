@@ -6,3 +6,5 @@
 /CLAUDE.md                export-ignore
 /TODO.md                  export-ignore
 /testinstall.env.example  export-ignore
+/tests                    export-ignore
+/phpunit.xml.dist         export-ignore

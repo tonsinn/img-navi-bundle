@@ -53,6 +53,16 @@ class ImgNaviController extends AbstractContentElementController
     public const MAX_BORDER_WIDTH = 40;
 
     /**
+     * WCAG 1.4.3 minimum contrast for normal text.
+     */
+    private const MIN_CONTRAST = 4.5;
+
+    // Luminance limits of the translucent headline backdrops, see below
+    private const TRANSLUCENT_WHITE_MAX = 0.077;
+
+    private const TRANSLUCENT_BLACK_MIN = 0.535;
+
+    /**
      * Panel numbers selectable as the initially opened panel.
      */
     public const INITIAL_OPTIONS = ['1', '2', '3', '4', '5', '6'];
@@ -105,10 +115,21 @@ class ImgNaviController extends AbstractContentElementController
         $template->set('border_color', $this->getColor($model->imgNaviBorderColor));
         $headlineColor = $this->getColor($model->imgNaviHeadlineColor);
         $template->set('headline_color', $headlineColor);
-        $template->set('headline_color_dark', $this->isDark($headlineColor));
+        $template->set('headline_color_dark', $this->needsLightBackdrop($headlineColor));
+        $template->set('headline_color_solid', $this->needsSolidBackdrop($headlineColor));
         $buttonColor = $this->getColor($model->imgNaviButtonColor);
+        // Auf hellen Buttons wäre die weiße Standardschrift unlesbar, dann wird
+        // die Schrift schwarz. Unter schwarzer Schrift hellt die Hover-Farbe
+        // auf – nur bei sehr hellen Buttons wäre das unsichtbar, sie dunkeln
+        // leicht ab.
+        $darkText = '' !== $buttonColor && $this->contrast($this->luminance($buttonColor), 1.0) < self::MIN_CONTRAST;
         $template->set('button_color', $buttonColor);
-        $template->set('button_color_hover', $this->darken($buttonColor, 0.8));
+        $template->set('button_color_hover', match (true) {
+            !$darkText => $this->darken($buttonColor, 0.8),
+            $this->luminance($buttonColor) > 0.5 => $this->darken($buttonColor, 0.88),
+            default => $this->lighten($buttonColor, 0.2),
+        });
+        $template->set('button_text_color', $darkText ? '#000' : '');
         $template->set('height', $this->getHeight($model->imgNaviHeight));
         $template->set('count', $count);
         $template->set('initial', $initial);
@@ -137,33 +158,71 @@ class ImgNaviController extends AbstractContentElementController
         return '#'.$hex;
     }
 
-    /**
-     * Whether text in this colour needs a light rather than a dark backdrop.
-     * Uses the WCAG relative luminance; below 0.18 a colour has less contrast
-     * against the dark backdrop than against a light one.
+    /*
+     * Headline colours and the backdrop behind them. The default backdrop is a
+     * translucent black. Its worst case is a white image, a light translucent
+     * one (for dark colours) has its worst case on a black image:
+     *
+     *   luminance >= 0.535   translucent black (default)
+     *   0.183 – 0.535        solid black
+     *   0.077 – 0.183        solid white
+     *   <= 0.077             translucent white
+     *
+     * Solid black or white guarantees at least 4.5:1 for every colour.
      */
-    private function isDark(string $color): bool
+    private function needsLightBackdrop(string $color): bool
+    {
+        return '' !== $color && $this->contrast($this->luminance($color), 1.0) >= self::MIN_CONTRAST;
+    }
+
+    private function needsSolidBackdrop(string $color): bool
     {
         if ('' === $color) {
             return false;
         }
 
+        $luminance = $this->luminance($color);
+
+        return $luminance > self::TRANSLUCENT_WHITE_MAX && $luminance < self::TRANSLUCENT_BLACK_MIN;
+    }
+
+    /**
+     * WCAG contrast ratio of two relative luminances.
+     */
+    private function contrast(float $a, float $b): float
+    {
+        return (max($a, $b) + 0.05) / (min($a, $b) + 0.05);
+    }
+
+    /**
+     * WCAG relative luminance of a "#rgb" or "#rrggbb" colour.
+     */
+    private function luminance(string $color): float
+    {
+        [$r, $g, $b] = array_map(
+            static function (int $channel): float {
+                $value = $channel / 255;
+
+                return $value <= 0.04045 ? $value / 12.92 : (($value + 0.055) / 1.055) ** 2.4;
+            },
+            $this->channels($color),
+        );
+
+        return 0.2126 * $r + 0.7152 * $g + 0.0722 * $b;
+    }
+
+    /**
+     * @return array{int, int, int}
+     */
+    private function channels(string $color): array
+    {
         $hex = ltrim($color, '#');
 
         if (3 === \strlen($hex)) {
             $hex = $hex[0].$hex[0].$hex[1].$hex[1].$hex[2].$hex[2];
         }
 
-        [$r, $g, $b] = array_map(
-            static function (string $part): float {
-                $value = hexdec($part) / 255;
-
-                return $value <= 0.04045 ? $value / 12.92 : (($value + 0.055) / 1.055) ** 2.4;
-            },
-            str_split($hex, 2),
-        );
-
-        return 0.2126 * $r + 0.7152 * $g + 0.0722 * $b < 0.18;
+        return array_map(static fn (string $part): int => (int) hexdec($part), str_split($hex, 2));
     }
 
     /**
@@ -177,18 +236,21 @@ class ImgNaviController extends AbstractContentElementController
             return '';
         }
 
-        $hex = ltrim($color, '#');
+        return vsprintf('#%02x%02x%02x', array_map(
+            static fn (int $channel): int => max(0, min(255, (int) round($channel * $factor))),
+            $this->channels($color),
+        ));
+    }
 
-        if (3 === \strlen($hex)) {
-            $hex = $hex[0].$hex[0].$hex[1].$hex[1].$hex[2].$hex[2];
-        }
-
-        $channels = array_map(
-            static fn (string $part): int => max(0, min(255, (int) round(hexdec($part) * $factor))),
-            str_split($hex, 2),
-        );
-
-        return vsprintf('#%02x%02x%02x', $channels);
+    /**
+     * Mixes the colour with white; used as hover colour below dark text.
+     */
+    private function lighten(string $color, float $amount): string
+    {
+        return vsprintf('#%02x%02x%02x', array_map(
+            static fn (int $channel): int => (int) round($channel + (255 - $channel) * $amount),
+            $this->channels($color),
+        ));
     }
 
     /**

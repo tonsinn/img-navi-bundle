@@ -32,6 +32,7 @@ img-navi/
 │   └── templates/content_element/
 ├── docs/vorbild.md          # Analyse der Vorbild-Animation
 ├── public/                  # CSS, JS, Logo (Asset-Root des Bundles)
+├── tests/                   # PHPUnit (`composer test`, nicht im Dist-Paket)
 └── src/
     ├── TonsinnImgNaviBundle.php   # getPath() -> Bundle-Root
     ├── ContaoManager/Plugin.php
@@ -86,14 +87,14 @@ Die drei häufigsten Stolpersteine:
 
 ## Letzter Stand
 
-**v1.0.7 ist veröffentlicht** (GitHub, Packagist) und läuft auf dem Testserver
-(als Path-Repo). Das A11y-Audit ist abgearbeitet (v1.0.4–v1.0.7); Firefox ist
-geprüft. Screenreader und Safari sind ungetestet; hier wird erst gehandelt, wenn
-Issues gemeldet werden.
+**v1.0.7 ist veröffentlicht** und läuft auf der Demo. Auf main, aber
+unveröffentlicht (CHANGELOG „Unreleased“): Panel-Voter, `h3`-Vorbelegung,
+automatische Button-Schriftfarbe, deckende Boxen, PHPUnit-Tests mit CI-Job.
+GitHub „About“ ist gesetzt.
 
-Nächster Schritt: nichts Dringendes, die TODO-Punkte haben keinen Termindruck.
+Nächster Schritt: Sichtprüfung im Backend (TODO 1), dann releasen. Screenreader und Safari werden erst bei Issues angegangen.
 
-Details: siehe CHANGELOG.md, Teil 8. Offene Punkte: siehe TODO.md.
+Details: siehe CHANGELOG.md. Offene Punkte: siehe TODO.md.
 
 ---
 

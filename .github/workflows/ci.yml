@@ -28,9 +28,38 @@ jobs:
         run: composer validate --strict --no-check-lock
 
       - name: Check PHP syntax
-        run: find src contao -name "*.php" -print0 | xargs -0 -n1 php -l
+        run: find src contao tests -name "*.php" -print0 | xargs -0 -n1 php -l
 
       - name: Check XLIFF files are well-formed
         run: |
           php -r '$e=0; foreach (glob("contao/languages/*/*.xlf") as $f) { $d = new DOMDocument(); if (!@$d->load($f)) { fwrite(STDERR, "Invalid XML: $f\n"); $e=1; } } exit($e);'
           echo "XLIFF OK"
+
+  phpunit:
+    name: PHPUnit (PHP ${{ matrix.php }}, Contao ${{ matrix.contao }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: "8.2", contao: "5.3.*" }
+          - { php: "8.3", contao: "5.7.*" }
+          - { php: "8.5", contao: "^6.0" }
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2
+
+      - name: Install dependencies
+        run: |
+          composer require "contao/core-bundle:${{ matrix.contao }}" --no-update
+          composer update --no-interaction --no-progress
+
+      - name: Run tests
+        run: vendor/bin/phpunit

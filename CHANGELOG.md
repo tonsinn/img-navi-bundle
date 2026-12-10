@@ -1,5 +1,23 @@
 # Changelog
 
+### Unreleased
+
+#### Neu
+- Panels lassen sich nur noch innerhalb einer Bildnavigation anlegen oder dorthin
+  verschieben. Bereits falsch liegende Panels bleiben bearbeit- und löschbar; in
+  der Typauswahl erscheint ihr Typ dann als unbekannte Option
+- Die Überschrift neuer Panels ist mit `h3` vorbelegt
+
+#### Barrierefreiheit
+- Auf hellen Buttons wird die Schrift automatisch schwarz (mind. 4,5:1), die
+  Hover-Farbe passt sich an. Der Fokusring des Buttons ist jetzt immer hell
+- Mittelhelle Überschriftfarben bekommen eine deckende statt einer
+  halbtransparenten Box (`imgnav--title-solid`)
+
+#### Sonstiges
+- PHPUnit-Tests für Controller, Voter und Callback, in der CI gegen Contao 5.3,
+  5.7 und 6
+
 ### v1.0.7 (10.12.2026)
 
 #### Behoben
@@ -533,3 +551,15 @@ entstanden sind.
   Bei einem Issue ansehen: ob VoiceOver/TalkBack beim Aktivieren eines Links
   `event.detail === 0` liefern, ob der scrollbare Kurztext (Tab-Stopp ohne
   Rolle/Namen) sinnvoll vorgelesen wird und ob Safari ihn per Tastatur erreicht
+- ~~Testinstallation zurückbauen~~ gestrichen (10.12.2026): `img-navi.tonsinn.de`
+  bleibt als Demo, `composer.json` verlinkt sie als `homepage`
+- ~~Eigener Voter: `img_navi_item` nur innerhalb einer `img_navi`~~ erledigt
+  (10.12.2026)
+- ~~`load_callback`: Panel-Überschrift auf `h3` vorbelegen~~ erledigt (10.12.2026)
+- ~~PHPUnit-Smoke-Test für die Controller~~ erledigt (10.12.2026)
+- ~~Kompatibilität mit dem Template-Studio~~ erledigt (10.12.2026): Overrides und
+  Varianten beider Elemente rendern in DDEV; die Studio-Oberfläche selbst nicht
+  geprüft (siehe TODO)
+- ~~Button-Textfarbe und mittelhelle Überschriftfarben~~ erledigt (10.12.2026),
+  automatisch ohne neues Feld
+- ~~GitHub-Repo abrunden~~ erledigt (10.12.2026): Website = Demo, sieben Topics

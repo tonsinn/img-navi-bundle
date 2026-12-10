@@ -16,6 +16,13 @@ in CHANGELOG.md, offene Aufgaben in TODO.md.
   `renderNested…()`; die Beschränkung erfolgt über
   `nestedFragments: ['allowedTypes' => […]]`.
 - **DCA-Paletten müssen vollständig sein**, sonst rendert das Backend nicht.
+- **Eigene DataContainer-Voter verweigern nur oder enthalten sich.** Contao
+  entscheidet nach Priorität: ein `ACCESS_GRANTED` (etwa aus der Symfony-Klasse
+  `Voter`) würde die Prüfungen des Cores übergehen. Siehe
+  `ImgNaviItemNestingVoter`; Lesen, Bearbeiten und Löschen bleiben erlaubt.
+- **Tests müssen auch mit Contao 5.3 laufen.** Dessen `core-bundle` verlangt
+  `nikic/php-parser` 4, deshalb `phpunit ^10.5 || ^11.5` (11.5 allein ist dort
+  nicht installierbar).
 
 ## Bundle-Struktur
 
@@ -70,6 +77,9 @@ in CHANGELOG.md, offene Aufgaben in TODO.md.
   Key `~/.ssh/id_ed25519_github` per `~/.ssh/config`). Für HTTPS ist kein
   Credential-Helper eingerichtet; ein HTTPS-Push bliebe an der Passwortabfrage
   hängen.
+- **`img-navi.tonsinn.de` ist die öffentliche Demo und bleibt bestehen.** Sie
+  steht als `homepage` in `composer.json` (Packagist, Contao Manager). Dort nicht
+  `bin/remote-uninstall.sh` ausführen und keine Testinhalte liegen lassen.
 
 ## Contao Manager / package-metadata
 

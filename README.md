@@ -31,7 +31,8 @@ Danach die **Datenbank aktualisieren** (Contao Manager → Wartung, oder
    (Gruppe „Verschiedene Elemente“) und dort Anordnung, Höhe und das
    Öffnungsverhalten festlegen.
 2. In der Elementliste beim Rahmenelement die Operation **Kind-Elemente** öffnen
-   und dort 2 bis 6 Elemente vom Typ **Bildnavigation-Panel** anlegen.
+   und dort 2 bis 6 Elemente vom Typ **Bildnavigation-Panel** anlegen. Panels
+   stehen nur dort zur Auswahl; ihre Überschrift ist mit `h3` vorbelegt.
 
 ### Felder der Bildnavigation
 
@@ -45,7 +46,7 @@ Danach die **Datenbank aktualisieren** (Contao Manager → Wartung, oder
 | Rahmenbreite | Breite des Rahmens um jedes Panel in Pixeln (Standard 2, `0` = kein Rahmen) |
 | Rahmenfarbe | Farbe des Rahmens. Leer = Standard (Weiß) |
 | Farbe der Überschriften | Gilt für die Überschrift im aufgeklappten Panel **und** die Beschriftung im zugeklappten Zustand. Eine hier gewählte Farbe setzt sich auch gegen Überschriften-Regeln des Themes durch. Leer = Standard (Weiß) |
-| Farbe der Buttons | Hintergrundfarbe der Buttons; die Farbe beim Überfahren wird daraus abgeleitet (20 % dunkler). Leer = Standard (Blau) |
+| Farbe der Buttons | Hintergrundfarbe der Buttons. Die Farbe beim Überfahren und die Schriftfarbe werden daraus abgeleitet: weiße Schrift, auf hellen Buttons schwarze. Leer = Standard (Blau) |
 
 Beide Optionen lassen sich kombinieren: mit einem Startpanel *und* „geöffnet
 lassen“ ist immer genau ein Panel offen — beim Laden das gewählte, danach das
@@ -128,8 +129,9 @@ Farbe gewählt wurde, hat diese Vorrang vor allen Theme-Regeln.
 
 Die im Backend gesetzten Farben werden als Custom Properties am Wrapper
 ausgegeben; ein leeres Feld lässt die Property weg, sodass der Standard greift.
-Die Textfarbe der Buttons hat kein eigenes Feld — sie lässt sich über
-`--imgnav-btn-color` anpassen, falls ein heller Button-Hintergrund gewählt wird.
+Die Textfarbe der Buttons hat kein eigenes Feld: bei hellem Button-Hintergrund
+wird sie automatisch schwarz. Mittelhelle Überschriftfarben bekommen eine
+deckende statt einer halbtransparenten Box, damit sie lesbar bleiben.
 
 Für weitergehende Änderungen können die Templates
 `content_element/img_navi.html.twig` und `content_element/img_navi_item.html.twig`
@@ -157,6 +159,13 @@ Ist das Bild zu schmal, wird es als Rückfallebene auf die Panelbreite beschnitt
 die Darstellung bleibt korrekt, der Aufzieh-Effekt fällt aber schwächer aus.
 
 Empfohlen: **1600 × 900 im Modus „crop“** ohne zusätzliche Pixeldichten.
+
+## Entwicklung
+
+```bash
+composer install
+composer test
+```
 
 ## Changelog
 

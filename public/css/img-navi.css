@@ -245,7 +245,18 @@
     text-shadow: none;
 }
 
-.imgnav--title-dark .imgnav__title {
+/* Mittelhelle Farben erreichen auf halbtransparentem Grund nicht auf jedem
+   Motiv 4,5:1 – dort deckend: schwarz bzw. (zusammen mit --title-dark) weiß */
+.imgnav--title-solid {
+    --imgnav-label-bg: #000;
+}
+
+.imgnav--title-dark.imgnav--title-solid {
+    --imgnav-label-bg: #fff;
+}
+
+.imgnav--title-dark .imgnav__title,
+.imgnav--title-solid .imgnav__title {
     align-self: flex-start;
     padding: 0.1em 0.3em;
     border-radius: 4px;
@@ -329,7 +340,9 @@
 }
 
 .imgnav__btn:focus-visible {
-    outline: 2px solid var(--imgnav-btn-color);
+    /* nicht --imgnav-btn-color: bei hellem Button ist die Schrift schwarz, ein
+       schwarzer Ring wäre auf der dunklen Fläche hinter dem Inhalt unsichtbar */
+    outline: 2px solid var(--imgnav-color);
     outline-offset: 2px;
 }
 

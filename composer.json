@@ -27,6 +27,9 @@
         "contao/core-bundle": "^5.3 || ^6.0",
         "contao/manager-plugin": "^2.0"
     },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5 || ^11.5"
+    },
     "conflict": {
         "contao/core": "*"
     },
@@ -35,8 +38,21 @@
             "Tonsinn\\ImgNaviBundle\\": "src/"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "Tonsinn\\ImgNaviBundle\\Tests\\": "tests/"
+        }
+    },
     "config": {
-        "preferred-install": "dist"
+        "preferred-install": "dist",
+        "allow-plugins": {
+            "contao-components/installer": true,
+            "contao/manager-plugin": true,
+            "php-http/discovery": false
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
     },
     "extra": {
         "contao-manager-plugin": "Tonsinn\\ImgNaviBundle\\ContaoManager\\Plugin",

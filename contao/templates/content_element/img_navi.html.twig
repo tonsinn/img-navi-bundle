@@ -11,6 +11,8 @@
         @var string border_color  Rahmenfarbe, leer = Standard aus img-navi.css
         @var string headline_color, button_color, button_color_hover — dito
         @var bool   headline_color_dark  dunkle Überschriftfarbe, braucht helle Hintergründe
+        @var bool   headline_color_solid mittelhelle Überschriftfarbe, braucht deckende Hintergründe
+        @var string button_text_color    "#000" bei hellem Button, sonst leer
         @var string height       Gesamthöhe als CSS-Länge, z. B. "600px"
         @var int    count        Anzahl tatsächlich ausgegebener Panels (max. max_items)
         @var int    initial      Nummer des zunächst geöffneten Panels (1-basiert, 0 = keines)
@@ -32,6 +34,7 @@
     .addClass(['imgnav', "imgnav--#{layout}", "imgnav--label-#{label_layout}"])
     .addClass('imgnav--title-color', headline_color is not empty)
     .addClass('imgnav--title-dark', headline_color_dark|default(false))
+    .addClass('imgnav--title-solid', headline_color_solid|default(false))
     .set('data-imgnav', true)
     .set('data-imgnav-layout', layout)
     .set('data-imgnav-initial', initial, initial > 0)
@@ -43,7 +46,8 @@
         '--imgnav-border-color': border_color,
         '--imgnav-title-color': headline_color,
         '--imgnav-btn-bg': button_color,
-        '--imgnav-btn-bg-hover': button_color_hover
+        '--imgnav-btn-bg-hover': button_color_hover,
+        '--imgnav-btn-color': button_text_color|default('')
     })
     |csp_unsafe_inline_style
 %}
