@@ -97,8 +97,6 @@ Die Testinstallation auf dem Remote-Server läuft auf dem Stand von v1.0.6
 nach jedem Test wieder gelöscht.
 
 Offen aus dem A11y-Audit: Screenreader-, Firefox- und Safari-Test (TODO 8).
-Noch nicht in einem laufenden Contao geprüft: dass eine dunkle Überschriftfarbe
-die Klasse `imgnav--title-dark` setzt (PHP und CSS sind einzeln geprüft).
 Übrige TODO-Punkte ohne Termindruck.
 
 Details: siehe CHANGELOG.md. Offene Punkte: siehe TODO.md.

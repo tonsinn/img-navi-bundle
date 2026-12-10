@@ -238,6 +238,11 @@
     --imgnav-label-bg: rgba(255, 255, 255, 0.75);
 }
 
+/* der dunkle Textschatten ließe dunkle Schrift auf der hellen Box unscharf wirken */
+.imgnav--title-dark .imgnav__label {
+    text-shadow: none;
+}
+
 .imgnav--title-dark .imgnav__title {
     align-self: flex-start;
     padding: 0.1em 0.3em;

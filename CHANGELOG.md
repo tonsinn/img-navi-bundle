@@ -1,5 +1,11 @@
 # Changelog
 
+### Unreleased
+
+#### Behoben
+- Bei dunkler Überschriftfarbe hat die Beschriftung auf der hellen Box keinen
+  dunklen Textschatten mehr
+
 ### v1.0.6 (10.12.2026)
 
 #### Barrierefreiheit
