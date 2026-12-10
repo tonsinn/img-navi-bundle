@@ -90,8 +90,8 @@ Die drei häufigsten Stolpersteine:
 
 **v1.1.0** (10.12.2026): Panel-Voter, `h3`-Vorbelegung, automatische
 Button-Schriftfarbe, deckende Boxen, PHPUnit-Tests mit CI-Job. Backend auf der
-Demo geprüft. Die Demo läuft noch als `@dev` (Path-Repo); Umstellung auf die
-Packagist-Version `^1.1` ist vorgeschlagen, aber nicht entschieden.
+Demo geprüft. Veröffentlicht; die Demo (W205) läuft seit 10.12.2026 mit der
+Packagist-Version `^1.1`.
 
 Offen: keine TODOs. Screenreader und Safari werden erst bei Issues angegangen.
 

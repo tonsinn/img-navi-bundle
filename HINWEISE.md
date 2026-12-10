@@ -88,7 +88,10 @@ in CHANGELOG.md, offene Aufgaben in TODO.md.
   hängen.
 - **`img-navi.tonsinn.de` ist die öffentliche Demo und bleibt bestehen.** Sie
   steht als `homepage` in `composer.json` (Packagist, Contao Manager). Dort nicht
-  `bin/remote-uninstall.sh` ausführen und keine Testinhalte liegen lassen.
+  `bin/remote-uninstall.sh` ausführen und keine Testinhalte liegen lassen. Sie läuft
+  seit v1.1.0 mit der Packagist-Version; `bin/remote-install.sh` stellt sie
+  wieder auf das Path-Repository (`@dev`) um. Dann danach zurückstellen
+  (`composer config --unset repositories.imgnavi`, Version neu anfordern).
 
 ## Contao Manager / package-metadata
 
