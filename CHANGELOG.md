@@ -562,6 +562,21 @@ Server: `composer.{json,lock}.bak-2026-12-10`, `backup__20261210131933.sql.gz`.
   Composer-Sperre nie ganz abschalten (Bundle und lokale Instanzen).
 - **Demo läuft mit der veröffentlichten Version**, nicht mehr als Path-Repo.
 
+## Aktueller Stand (12.12.2026, Teil 10)
+
+v1.1.1 veröffentlicht: Seit v1.1.0 ließ sich im Backend kein Panel speichern.
+`ImgNaviItemNestingVoter` hielt das beim Speichern immer mitgegebene `ptable`
+für eine Verschiebung und suchte ohne `pid` das Elternelement mit der ID 0. Jetzt
+werden die Werte verglichen; zwei Testfälle schlugen vorher fehl, 37 von 37
+laufen. CI grün, Packagist führt v1.1.1. Alle verwalteten Installationen und
+Vorlagen (darunter die Demo) sind aktualisiert; das Speichern hat der Nutzer auf
+einer davon bestätigt.
+
+### Geänderte/erstellte Dateien — Session 12.12.2026 (Teil 10)
+- `src/Security/Voter/ImgNaviItemNestingVoter.php` — Fehler behoben
+- `tests/Security/ImgNaviItemNestingVoterTest.php` — Speichern und Verschieben
+- `CHANGELOG.md`, `CLAUDE.md`, `HINWEISE.md`
+
 ## Abgeschlossene Punkte (Archiv)
 
 - ~~Bundle-Konzept definieren~~ erledigt (Teil 1, siehe `docs/vorbild.md`)

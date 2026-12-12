@@ -32,6 +32,10 @@ in CHANGELOG.md, offene Aufgaben in TODO.md.
   behobene Version prüfen
   (`gh api repos/contao/contao/security-advisories/<GHSA>`). Das lokale
   Composer 2.7 blockiert nicht, der Fehler zeigt sich also erst in der CI.
+- **Beim Speichern übergibt der Core dem Voter `ptable`, aber kein `pid`.** Ob
+  sich Typ oder Elternelement ändern, nur durch Vergleich mit `getCurrent()`
+  prüfen, nie am Vorhandensein eines Schlüssels; fehlende Werte aus `current`
+  nehmen. Voter-Änderungen durch echtes Speichern im Backend gegenprüfen.
 
 ## Bundle-Struktur
 
