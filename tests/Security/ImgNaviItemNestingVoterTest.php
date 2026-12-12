@@ -64,7 +64,12 @@ class ImgNaviItemNestingVoterTest extends TestCase
         yield 'move it into the wrapper' => [new UpdateAction('tl_content', $existing, self::WRAPPER), false];
         yield 'move a panel out of the wrapper' => [new UpdateAction('tl_content', [...$panel, ...self::WRAPPER, 'id' => 9], self::ARTICLE), true];
         yield 'turn an article element into a panel' => [new UpdateAction('tl_content', ['type' => 'text', ...self::ARTICLE, 'id' => 9], $panel), true];
-        yield 'read' => [new ReadAction('tl_content', $existing), false];
+        // Saving in the back end: DC_Table passes "tstamp" and "ptable", but no "pid"
+        $saved = ['tstamp' => 1, 'headline' => 'x', 'ptable' => 'tl_content'];
+        yield 'save a panel in the wrapper' => [new UpdateAction('tl_content', [...$panel, ...self::WRAPPER, 'id' => 9], $saved), false];
+        yield 'save a misplaced panel' => [new UpdateAction('tl_content', $existing, ['tstamp' => 1, 'ptable' => 'tl_article']), false];
+        yield 'move a panel to the element group' => [new UpdateAction('tl_content', [...$panel, ...self::WRAPPER, 'id' => 9], ['pid' => 2]), true];
+        yield 'read' =>[new ReadAction('tl_content', $existing), false];
         yield 'delete' => [new DeleteAction('tl_content', $existing), false];
     }
 

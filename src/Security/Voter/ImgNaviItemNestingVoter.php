@@ -54,8 +54,9 @@ class ImgNaviItemNestingVoter extends AbstractDataContainerVoter
 
         $new = $action->getNew() ?? [];
 
-        // An update that neither moves the element nor changes its type
-        if ($action instanceof UpdateAction && !array_intersect_key($new, ['type' => 1, 'pid' => 1, 'ptable' => 1])) {
+        // An update that neither moves the element nor changes its type. The values
+        // have to be compared: on save the back end always passes "ptable".
+        if ($action instanceof UpdateAction && !$this->changesTypeOrParent($current, $new)) {
             return true;
         }
 
@@ -71,11 +72,23 @@ class ImgNaviItemNestingVoter extends AbstractDataContainerVoter
             return false;
         }
 
+        // Only the changed values are passed, the rest stays as it is
         $parentType = $this->connection->fetchOne(
             'SELECT type FROM tl_content WHERE id = ?',
-            [(int) $action->getNewPid()],
+            [(int) ($new['pid'] ?? $current['pid'] ?? 0)],
         );
 
         return ImgNaviController::TYPE === $parentType;
+    }
+
+    private function changesTypeOrParent(array $current, array $new): bool
+    {
+        foreach (['type', 'pid', 'ptable'] as $key) {
+            if (isset($new[$key]) && (string) $new[$key] !== (string) ($current[$key] ?? '')) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

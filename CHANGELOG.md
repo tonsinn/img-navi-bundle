@@ -1,5 +1,12 @@
 # Changelog
 
+### v1.1.1 (12.12.2026)
+
+#### Behoben
+- Panels ließen sich seit v1.1.0 im Backend nicht speichern (Zugriff verweigert,
+  auch für Administratoren): Contao übergibt beim Speichern `ptable`, aber kein
+  `pid`, und die Prüfung suchte das Elternelement mit der ID 0
+
 ### v1.1.0 (10.12.2026)
 
 #### Neu
